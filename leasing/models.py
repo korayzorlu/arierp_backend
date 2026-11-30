@@ -79,7 +79,7 @@ class Lease(models.Model):
         ('para_birimi_degisti', ('Para Birimi Değişti')),
         ('kanuni_takibe_alindi', ('Kanuni Takibe Alındı')),
     )
-    lease_status = models.CharField(_("Status"), max_length=25, default='aktiflestirildi', choices=LEASE_STATUS_CHOICES, blank=True, null=True)
+    lease_status = models.CharField(_("Lease Status"), max_length=25, default='aktiflestirildi', choices=LEASE_STATUS_CHOICES, blank=True, null=True)
     lease_status_update_date = models.DateTimeField(_("Lease Status Update Date"), blank=True, null=True)
     
     currency = models.ForeignKey(Currency, on_delete=models.SET_NULL, blank=True, null=True, related_name="currency_leases")
@@ -166,7 +166,7 @@ class Lease(models.Model):
         ('normal_ihtar', ('Notrmal İhtar')),
         ('kapsamli_ihtar', ('Kapsamlı İhtar')),
     )
-    warning_notice_status = models.CharField(_("Status"), max_length=25, default='ihtar_yok', choices=WARNING_NOTICE_STATUS_CHOICES, blank=True, null=True)
+    warning_notice_status = models.CharField(_("Warning Notice Status"), max_length=25, default='ihtar_yok', choices=WARNING_NOTICE_STATUS_CHOICES, blank=True, null=True)
 
     terminated_date = models.DateField(_("Terminated Date"), blank=True, null=True)
     is_terminated_date_manual = models.BooleanField(default=False)

@@ -35,6 +35,7 @@ class LeaseFilter(FilterSet):
     currency = CharFilter(method = 'filter_currency')
     #lease_status = CharFilter(field_name='lease_status', lookup_expr='icontains')
     lease_status = CharFilter(method = 'filter_lease_status')
+    status = CharFilter(field_name='status__name', lookup_expr='icontains')
     overdue_amount = CharFilter(method = 'filter_overdue_amount')
     leaseflex_automation = CharFilter(method = 'filter_leaseflex_automation')
     overdue = CharFilter(method = 'filter_overdue')
