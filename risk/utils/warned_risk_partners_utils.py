@@ -97,7 +97,7 @@ def export_warned_risk_partners_for_sms(self):
             #     Q(lease_status='durduruldu')
             # ) &
             # Q(contract__currency__code="TRY") &
-            # Q(is_kdv_diff=False) &
+            # ~Q(status__name="Kdv") &
             # Q(overdue_days__gt=30) &
             # Q(overdue_amount__gt=1000)
             Q(risk_status='ihtar_cekildi')
@@ -359,7 +359,7 @@ def set_comprehensive_warning_notices(company):
             Q(contract__contract_warning_notices__state='Geçerli')
         ) &
         Q(is_last_project=True) &
-        Q(is_kdv_diff=False) &
+        ~Q(status__name="Kdv") &
         Q(is_credit=False) &
         Q(is_under_review=False) &
         Q(overdue_days__gt=25) &

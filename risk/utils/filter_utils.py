@@ -38,7 +38,7 @@ def gecikmede_filters():
             Q(lease_status='durduruldu')
         ) &
         Q(is_last_project=True) &
-        Q(is_kdv_diff=False) &
+        ~Q(status__name="Kdv") &
         Q(is_credit=False) &
         Q(is_under_review=False)
     )
@@ -51,7 +51,7 @@ def ihtar_cekilecek_filters():
             Q(lease_status='durduruldu')
         ) &
         Q(is_last_project=True) &
-        Q(is_kdv_diff=False) &
+        ~Q(status__name="Kdv") &
         Q(is_credit=False) &
         Q(is_under_review=False) &
         Q(overdue_days__gt=25) &
@@ -79,7 +79,7 @@ def ihtar_cekildi_filters():
             Q(contract__contract_warning_notices__state='Geçerli')
         ) &
         Q(is_last_project=True) &
-        Q(is_kdv_diff=False) &
+        ~Q(status__name="Kdv") &
         Q(is_credit=False) &
         Q(is_under_review=False) &
         #Q(contract__contract_warning_notices__official_cancellation_date__gt=datetime.today()) &
@@ -100,7 +100,7 @@ def fesih_edilecek_filters():
             Q(contract__contract_warning_notices__state='Geçerli')
         ) &
         Q(is_last_project=True) &
-        Q(is_kdv_diff=False) &
+        ~Q(status__name="Kdv") &
         Q(is_credit=False) &
         Q(is_under_review=False) &
         Q(contract__contract_warning_notices__service_date__isnull=False) &
@@ -144,7 +144,7 @@ def to_warned_filters_for_views_lease():
             Q(lease_status='durduruldu')
         ) &
         Q(is_last_project=True) &
-        Q(is_kdv_diff=False) &
+        ~Q(status__name="Kdv") &
         Q(is_credit=False) &
         Q(is_under_review=False) &
         Q(overdue_days__gt=25) &
@@ -168,7 +168,7 @@ def to_warned_filters_for_serializers():
             Q(lease_status='durduruldu')
         ) &
         Q(is_last_project=True) &
-        Q(is_kdv_diff=False) &
+        ~Q(status__name="Kdv") &
         Q(is_credit=False) &
         Q(is_under_review=False) &
         Q(overdue_days__gt=25) &

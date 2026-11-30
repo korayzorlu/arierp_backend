@@ -51,7 +51,7 @@ class TomorrowPartnerListSerializer(serializers.Serializer):
                 Q(lease_status='durduruldu')
             ) &
             Q(is_last_project=True) &
-            Q(is_kdv_diff=False) &
+            ~Q(status__name="Kdv") &
             Q(is_credit=False) &
             Q(is_under_review=False) &
             Q(lease_installments__payment_date=tomorrow) &

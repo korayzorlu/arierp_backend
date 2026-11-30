@@ -54,7 +54,7 @@ class TitleDeedConfirm2ListSerializer(serializers.Serializer):
             (
                 Q(lease_status='planlandi')
             ) &
-            Q(is_kdv_diff=False) &
+            ~Q(status__name="Kdv") &
             Q(paid_rate__gte=30) &
             Q(overdue_amount__lte=100)
         )

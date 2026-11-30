@@ -152,7 +152,7 @@ class TufeExchangedLeaseList(ModelViewSet, QueryListAPIView):
                 Q(lease_status='planlandi') |
                 Q(lease_status='durduruldu')
             ) &
-            Q(is_kdv_diff=False) &
+            ~Q(status__name="Kdv") &
             Q(is_credit=False) &
             Q(is_under_review=False) &
             # Q(overdue_days__gt=0) &

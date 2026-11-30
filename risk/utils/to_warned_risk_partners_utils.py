@@ -82,7 +82,7 @@ def export_to_warned_risk_partners_for_sms(self):
                 Q(lease_status='durduruldu')
             ) &
             Q(contract__currency__code="TRY") &
-            Q(is_kdv_diff=False) &
+            ~Q(status__name="Kdv") &
             Q(overdue_days__gt=30) &
             (
                 Q(overdue_31_60__gt=0) |
@@ -319,7 +319,7 @@ def export_deposite_to_warned_risk_partners(self):
         ) &
         Q(contract__currency__code="TRY") &
         Q(is_last_project=True) &
-        Q(is_kdv_diff=False) &
+        ~Q(status__name="Kdv") &
         Q(is_credit=False) &
         Q(is_under_review=False) &
         Q(overdue_days__gt=25) &
@@ -476,7 +476,7 @@ def export_kep_to_warned_risk_partners(self):
         ) &
         Q(contract__currency__code="TRY") &
         Q(is_last_project=True) &
-        Q(is_kdv_diff=False) &
+        ~Q(status__name="Kdv") &
         Q(is_credit=False) &
         Q(is_under_review=False) &
         Q(overdue_days__gt=25) &
@@ -634,7 +634,7 @@ def export_posta_to_warned_risk_partners(self):
         ) &
         Q(contract__currency__code="TRY") &
         Q(is_last_project=True) &
-        Q(is_kdv_diff=False) &
+        ~Q(status__name="Kdv") &
         Q(is_credit=False) &
         Q(is_under_review=False) &
         Q(overdue_days__gt=25) &

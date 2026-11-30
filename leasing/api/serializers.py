@@ -633,7 +633,7 @@ class RiskPartnerKDVListSerializer(serializers.Serializer):
                 Q(lease_status='planlandi') |
                 Q(lease_status='durduruldu')
             ) &
-            Q(is_kdv_diff=True) &
+            Q(status__name="Kdv") &
             Q(is_under_review=False) &
             Q(overdue_amount__gt=100)
         )
@@ -656,7 +656,7 @@ class RiskPartnerKDVListSerializer(serializers.Serializer):
                 Q(lease_status='planlandi') |
                 Q(lease_status='durduruldu')
             ) &
-            Q(is_kdv_diff=True) &
+            Q(status__name="Kdv") &
             Q(is_under_review=False) &
             Q(overdue_amount__gt=100)
         )
@@ -678,7 +678,7 @@ class RiskPartnerKDVListSerializer(serializers.Serializer):
                 Q(lease_status='planlandi') |
                 Q(lease_status='durduruldu')
             ) &
-            Q(is_kdv_diff=True) &
+            Q(status__name="Kdv") &
             Q(is_under_review=False)
         ).order_by("-overdue_days")
 
@@ -783,7 +783,7 @@ class DeliveryConfirmListSerializer(serializers.Serializer):
             (
                 Q(lease_status='planlandi')
             ) &
-            Q(is_kdv_diff=False) &
+            ~Q(status__name="Kdv") &
             Q(paid_rate__gte=30) &
             Q(overdue_amount__lte=100)
         )
@@ -807,7 +807,7 @@ class DeliveryConfirmListSerializer(serializers.Serializer):
         #     (
         #         Q(lease_status='planlandi')
         #     ) &
-        #     Q(is_kdv_diff=False) &
+        #     ~Q(status__name="Kdv") &
         #     Q(overdue_amount__gt=100)
         # ).aggregate(total_overdue_amount=Sum('overdue_amount'))
 

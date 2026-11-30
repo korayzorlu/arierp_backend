@@ -62,7 +62,7 @@ class NeedsToTerminatedRiskPartnerListSerializer(serializers.Serializer):
                 Q(contract__contract_warning_notices__state='Geçerli')
             ) &
             Q(is_last_project=True) &
-            Q(is_kdv_diff=False) &
+            ~Q(status__name="Kdv") &
             Q(is_credit=False) &
             Q(is_under_review=False) &
             Q(contract__contract_comprehensive_warning_notices__official_cancellation_date__lte=datetime.today()) &

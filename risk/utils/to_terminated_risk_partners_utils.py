@@ -91,7 +91,7 @@ def export_to_terminated_risk_partners_for_sms(self):
                 Q(contract__contract_warning_notices__state='Yeni') |
                 Q(contract__contract_warning_notices__state='Geçerli')
             ) &
-            Q(is_kdv_diff=False) &
+            ~Q(status__name="Kdv") &
             Q(contract__contract_warning_notices__official_cancellation_date__lte=datetime.today()) &
             Q(overdue_days__gt=30) &
             Q(overdue_amount__gt=1000)
@@ -204,7 +204,7 @@ def export_to_terminated_risk_partners(self):
             Q(contract__contract_warning_notices__state='Geçerli')
         ) &
         Q(is_last_project=True) &
-        Q(is_kdv_diff=False) &
+        ~Q(status__name="Kdv") &
         Q(is_credit=False) &
         Q(is_under_review=False) &
         Q(contract__contract_warning_notices__official_cancellation_date__lte=datetime.today()) &

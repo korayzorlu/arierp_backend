@@ -37,6 +37,15 @@ class Command(BaseCommand):
         PHONE_NUMBER_ID = "1354229851098045"
         APP_SECRET='6779344db10d72ebd8973e13d93f0598'
 
+        T = "EAAYvKmF1R8YBTP51ZByklHUiZA0WIZADSn7bTMhZAbJIWJ1tDwCTTOuJX20LmZAt1WLeqeQv1vkITAQkCcZBemkpdhZANuXKOuJctxZAJY9guVSCFCZBdCQPvd0oj9LCxAU4PJj8CZAX5teWLQZCBu1ZATEWB6k5lY98kTFHro7ktcUUlLVsIXlqPJWunicYzZB46J7RzPvYYYmRPrchAouLidVJ5TjyLe1G3pzzu0rFnRHmVT823AdWKEO1wyw3AqRxyl6XWbBgxnzoi0JTsVLFaLfsl6uufutuPX3bUAmKIEwZDZD"
+        PNID = "1354229851098045"
+
+        r = requests.post(f"https://graph.facebook.com/v26.0/{PNID}/deregister",
+            headers={"Authorization": f"Bearer {T}"})
+        print(r.status_code, r.json())
+
+
+
         # now = int(time.time())
         # start = now - 7200  # son 2 saat
 
@@ -200,10 +209,10 @@ class Command(BaseCommand):
 
 
 
-        MY_NUMBER = "905542663970"
-        PIN = "681215"  # kendin belirle, not al
-        BASE = "https://graph.facebook.com/v26.0"
-        H = {"Authorization": f"Bearer {settings.WHATSAPP_TOKEN}"}
+        # MY_NUMBER = "905542663970"
+        # PIN = "681215"  # kendin belirle, not al
+        # BASE = "https://graph.facebook.com/v26.0"
+        # H = {"Authorization": f"Bearer {settings.WHATSAPP_TOKEN}"}
 
         # # phone number id
         # r = requests.get(f"{BASE}/{WABA_ID}/phone_numbers", headers=H).json()
@@ -229,7 +238,7 @@ class Command(BaseCommand):
         # print("PHONE_NUMBER_ID =", PHONE_NUMBER_ID)
 
 
-        send_test_wb_message()
+        # send_test_wb_message()
 
 
         # r = requests.get(f"{BASE}/1629363698545041/message_templates",

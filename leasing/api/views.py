@@ -954,7 +954,7 @@ class RiskPartnerKDVList(ModelViewSet, QueryListAPIView):
                 Q(partner_contracts__contract_leases__lease_status='planlandi') |
                 Q(partner_contracts__contract_leases__lease_status='durduruldu')
             ) &
-            Q(partner_contracts__contract_leases__is_kdv_diff=True) &
+            Q(partner_contracts__contract_leases__status__name="Kdv") &
             Q(partner_contracts__contract_leases__is_under_review=False)
             #Q(partner_contracts__contract_leases__overdue_amount__gt=100)
         ).annotate(
@@ -1010,7 +1010,7 @@ class DeliveryConfirmList(ModelViewSet, QueryListAPIView):
             (
                 Q(partner_contracts__contract_leases__lease_status='planlandi')
             ) &
-            Q(partner_contracts__contract_leases__is_kdv_diff=False) &
+            ~Q(partner_contracts__contract_leases__status__name="Kdv") &
             Q(partner_contracts__contract_leases__paid_rate__gte=30) &
             Q(partner_contracts__contract_leases__overdue_amount__lte=100)
         ).annotate(
@@ -1196,7 +1196,7 @@ class OutRiskPartnerList(ModelViewSet, QueryListAPIView):
                 Q(partner_contracts__contract_leases__lease_status='planlandi') |
                 Q(partner_contracts__contract_leases__lease_status='durduruldu')
             ) &
-            Q(partner_contracts__contract_leases__is_kdv_diff=False)
+            ~Q(partner_contracts__contract_leases__status__name="Kdv")
         ).annotate(
             max_overdue_days=Max('partner_contracts__contract_leases__overdue_days'),
             total_overdue_amount=Sum('partner_contracts__contract_leases__overdue_amount')

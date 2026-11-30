@@ -409,7 +409,7 @@ def export_tomorrow_partners(self):
 def export_kdv_risk_partners(self):
     objs = Lease.objects.select_related("contract__partner","item","contract__vendor").filter(
         Q(lease_status__in = ["aktiflestirildi","planlandi","durduruldu"]) &
-        Q(is_kdv_diff = True) &
+        Q(status__name="Kdv") &
         Q(is_under_review = False) &
         # Q(overdue_amount__gt=100) &
         ~Q(contract__partner__types__contains=["special"]) &
@@ -584,7 +584,7 @@ def export_to_terminated_risk_partners(self):
                 Q(contract__contract_warning_notices__state='Yeni') |
                 Q(contract__contract_warning_notices__state='Geçerli')
             ) &
-            Q(is_kdv_diff=False) &
+            ~Q(status__name="Kdv") &
             Q(contract__contract_warning_notices__official_cancellation_date__lte=datetime.today()) &
             Q(overdue_days__gt=30) &
             Q(overdue_amount__gt=1000)
@@ -851,7 +851,7 @@ def export_delivery_confirms(self):
                 Q(lease_status='planlandi') |
                 Q(lease_status='durduruldu')
             ) &
-            Q(is_kdv_diff=False) &
+            ~Q(status__name="Kdv") &
             Q(paid_rate__gte=30) &
             Q(overdue_amount=0)
         ).exclude(
