@@ -182,7 +182,13 @@ class ImportThirdPersonDocumentsView(LoginRequiredMixin,View):
             created_date = datetime.now()
         )
 
-        send_email_for_third_person_cleared(obj.name,obj.tc_vkn_no,type="finmaks")
+        email_payload = {
+            "type": "finmaks",
+            "name": obj.name,
+            "tc_vkn_no": obj.tc_vkn_no
+        }
+
+        send_email_for_third_person_cleared(email_payload)
         
         return JsonResponse({'message': 'Dosya başarıyla yüklendi!','status':'success'}, status=200)
 
@@ -448,7 +454,21 @@ class ImportVPosThirdPersonDocumentsView(LoginRequiredMixin,View):
         vpos_transaction.response_message = response_message
         vpos_transaction.save()
 
-        send_email_for_third_person_cleared(obj.name,obj.tc_vkn_no,type="vpos")
+        if vpos_transaction.ikinci_ad and vpos_transaction.ikinci_ad != ".":
+            customer = f"{vpos_transaction.ad} {vpos_transaction.ikinci_ad} {vpos_transaction.soyad}"
+        else:
+            customer = f"{vpos_transaction.ad} {vpos_transaction.soyad}"
+
+        email_payload = {
+            "type": "vpos",
+            "name": obj.name,
+            "tc_vkn_no": obj.tc_vkn_no,
+            "customer": customer if vpos_transaction.ad else "",
+            "date": vpos_transaction.process_date.strftime("%d.%m.%Y") if vpos_transaction.process_date else "",
+            "description": f"{vpos_transaction.contract_code} No'lu sözleşme, {customer} adına yapılan ödeme." if vpos_transaction.contract_code else ""
+        }
+
+        send_email_for_third_person_cleared(email_payload)
 
         #komisyon
         if commission_obj:

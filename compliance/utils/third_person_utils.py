@@ -146,7 +146,7 @@ def send_email_for_third_person_document(name,tc_vkn_no,type):
 
     send_outlook_email(subject, message, from_email, recipient_list)
 
-def send_email_for_third_person_cleared(name,tc_vkn_no,type):       
+def send_email_for_third_person_cleared(data):       
     def send_outlook_email(subject, message, from_email, recipient_list, attachments=None):
         email = EmailMessage(
             subject,
@@ -159,16 +159,30 @@ def send_email_for_third_person_cleared(name,tc_vkn_no,type):
                 email.attach(attachment['name'], attachment['content'], attachment['mimetype'])
         email.send(fail_silently=False)
         #send_mail(subject, message, from_email, recipient_list, fail_silently=False)
-            
-    subject = '3. ŞAHIS ÖDEMESİ - BELGE/KİMLİK EKLENDİ'
-    message = f'''
-        Aşağıdaki kişi/kurum için gerekli olan belge/kimlik sisteme eklenmiştir. Lütfen tahsilat işleminizi kontrol ediniz.
+    
+    if data.get("type") == "vpos":
+        subject = '3. ŞAHIS ÖDEMESİ - BELGE/KİMLİK EKLENDİ (SANAL POS)'
+        message = f'''
+            Aşağıdaki kişi/kurum için gerekli olan belge/kimlik sisteme eklenmiştir. Lütfen tahsilat işleminizi kontrol ediniz.
+                        
+            Ödemeyi Yapan: {data.get("name","")}
+            Müşteri: {data.get("customer","")}
+            Ödeme Tarihi: {data.get("date","")}
+            Ödeme Açıklaması: {data.get("description","")}
 
-        {name} - {tc_vkn_no}
+            Arınet Sanal Pos Hareketleri Ekranı: https://arinet.arileasing.com.tr/vpos-transactions
+        '''
+    else:
+        subject = '3. ŞAHIS ÖDEMESİ - BELGE/KİMLİK EKLENDİ'
+        message = f'''
+            Aşağıdaki kişi/kurum için gerekli olan belge/kimlik sisteme eklenmiştir. Lütfen tahsilat işleminizi kontrol ediniz.
 
-        Arınet Tahsilat İşleme Ekranı: {"https://arinet.arileasing.com.tr/vpos-transactions" if type=="vpos" else "https://arinet.arileasing.com.tr/collections"}
+            İsim: {data.get("name","")}
+            TC/VKN/Pasaport No: {data.get("tc_vkn_no","")}
 
-    '''
+            Arınet Tahsilat İşleme Ekranı: https://arinet.arileasing.com.tr/collections
+        '''
+
     from_email = 'Arınet <noreply@arileasing.com.tr>'
     recipient_list = settings.THIRD_PERSON_CLEARED_EMAIL_LIST
 
