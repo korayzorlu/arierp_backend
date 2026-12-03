@@ -61,6 +61,8 @@ def export_partners(self):
         "tel": [],
         "musteri_tipi": [],
         "nace_kodu": [],
+        "kep": [],
+        "kep_bitis_tarihi": [],
     }
 
     previous_progress = 0
@@ -89,6 +91,8 @@ def export_partners(self):
         data["tel"].append(obj.phone_number)
         data["musteri_tipi"].append("Bireysel" if obj.customer_type == "individual" else "Tüzel")
         data["nace_kodu"].append(obj.nace_code)
+        data["kep"].append(obj.kep)
+        data["kep_bitis_tarihi"].append(obj.kep_expiry_date.strftime("%d.%m.%Y") if obj.kep_expiry_date else "")
     df = pd.DataFrame(data)
     df = df.drop_duplicates()
 
