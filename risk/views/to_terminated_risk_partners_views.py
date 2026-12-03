@@ -285,6 +285,7 @@ class CreateCommitteeFormStatusView(LoginRequiredMixin,View):
             template_remaining_row_refund_table = refund_table.rows[7]
 
             for lease in leases:
+                lease_next_installments = Installment.objects.select_related("lease").filter(lease = lease, type__in = ['1'], payment_date__gte = datetime.today()).only("amount").aggregate(total_amount=Sum('amount'))
                 #projeler tablosu___________________________________________________________________________________________
                 lease_row_project_table = deepcopy(template_lease_row_project_table._tr)
                 cells_lease_project_table = lease_row_project_table.findall(qn('w:tc'))
@@ -305,9 +306,9 @@ class CreateCommitteeFormStatusView(LoginRequiredMixin,View):
                 cells_risk_risk_table[0].find('.//' + qn('w:t')).text = lease.contract.code if lease.contract else ""
                 cells_risk_risk_table[1].find('.//' + qn('w:t')).text = datetime.today().strftime('%d.%m.%Y')
                 cells_risk_risk_table[2].find('.//' + qn('w:t')).text = str(lease.overdue_days)
-                cells_risk_risk_table[3].find('.//' + qn('w:t')).text = format_currency(next_installments['total_amount'] or Decimal('0.00'))
+                cells_risk_risk_table[3].find('.//' + qn('w:t')).text = format_currency(lease_next_installments['total_amount'] or Decimal('0.00'))
                 cells_risk_risk_table[4].find('.//' + qn('w:t')).text = format_currency(lease.overdue_amount)
-                cells_risk_risk_table[5].find('.//' + qn('w:t')).text = format_currency((next_installments['total_amount'] or Decimal('0.00')) + lease.overdue_amount)
+                cells_risk_risk_table[5].find('.//' + qn('w:t')).text = format_currency((lease_next_installments['total_amount'] or Decimal('0.00')) + lease.overdue_amount)
                 cells_risk_risk_table[6].find('.//' + qn('w:t')).text = format_currency(lease.paid_amount)
                 risk_table._tbl.append(risk_row_risk_table)
 
