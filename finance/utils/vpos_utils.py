@@ -140,9 +140,23 @@ def is_valid_vpos_transaction_data(data):
 
     if data.get('ExtTransactionId') == "35700686420507101692" or data.get('ExtTransactionId') == "20170728426114674433" or data.get('ExtTransactionId') == "04781711875062100792" or data.get('ExtTransactionId') == "06023207014236199362":
         return False, JsonResponse({'message': 'Başarıyla kaydedildi!','status':'success'}, status=200)
+
+    check_source = Sources.APP if data.get('ValidationKey') == settings.VPOS_VALIDATION_KEY_APP else Sources.WEB
     
-    if not data.get('ExtTransactionId') or VPosTransaction.objects.filter(ext_transaction_id=data.get('ExtTransactionId'),lease_posting_group_id=data.get('LeasePostingGroupId'),taksit_no=data.get('TaksitNo'),contract_code=data.get('ContractCode')).exists():
+    if not data.get('ExtTransactionId') or VPosTransaction.objects.filter(
+            Q(ext_transaction_id=data.get('ExtTransactionId')) &
+            Q(lease_posting_group_id=data.get('LeasePostingGroupId')) &
+            Q(taksit_no=data.get('TaksitNo')) &
+            Q(contract_code=data.get('ContractCode'))
+    ).exists():
         return False, JsonResponse({'message': 'ExtTransactionId eksik veya ilgili ödeme zaten gönderilmiş! (ExtTransactionId)','status':'error'}, status=400)
+
+    if not data.get('ExtTransactionId') or VPosTransaction.objects.filter(
+        Q(ext_transaction_id=data.get('ExtTransactionId')) &
+        ~Q(source=check_source)
+    ).exists():
+        return False, JsonResponse({'message': 'ExtTransactionId eksik veya ilgili ödeme zaten gönderilmiş! (ExtTransactionId)','status':'error'}, status=400)
+
     
     # if not data.get('UserName') or not data.get('Password'):
     #     return False, JsonResponse({'message': 'Kullanıcı adı veya şifre eksik! (UserName, Password)','status':'error'}, status=400)
@@ -448,3 +462,25 @@ def send_vpos_transation_to_leaseflex_test(uuid):
     #             print(op_name)
 
     # result = client.service.Test()
+
+
+def third_person_control(data,obj):
+    if data.get('IkinciAd') and data.get('IkinciAd') != ".":
+        third_person_result = compare_names(isim=f"{data.get('Ad')} {data.get('IkinciAd')}", soyisim=data.get('SoyAd'), kart_sahibi=data.get('KartAdSoyad'))
+    else:
+        third_person_result = compare_names(isim=data.get('Ad'), soyisim=data.get('SoyAd'), kart_sahibi=data.get('KartAdSoyad'))
+    
+    if third_person_result == NameMatch.REVIEW:
+        #İnceleme gerekli: Ad ve Soyad ile Kart Ad Soyad benzer ama tam olarak eşleşmiyor.
+        scan_result = check_third_person_status_vpos(data.get('KartAdSoyad'))
+        create_third_person_vpos(obj,scan_result)
+        obj.response_message = "Müşteri ismi ile kart sahibi ismi tam olarak eşleşmediği için 3. kişi kontrolü sonrası Leaseflex sistemine otomatik olarak aktarılacak."
+        obj.save()
+        return JsonResponse({'message': f'Başarıyla kaydedildi! Kart sahibi ile müşteri ismi uyuşmadığı için 3. kişi kontrolü sonrası Leaseflex sistemine otomatik olarak aktarılacak.','status':'success'}, status=200)
+    elif third_person_result == NameMatch.NO_MATCH:
+        #Farklı kişi: Ad ve Soyad ile Kart Ad Soyad eşleşmiyor.
+        scan_result = check_third_person_status_vpos(data.get('KartAdSoyad'))
+        create_third_person_vpos(obj,scan_result)
+        obj.response_message = "Müşteri ismi ile kart sahibi ismi uyuşmadığı için 3. kişi kontrolü sonrası Leaseflex sistemine otomatik olarak aktarılacak."
+        obj.save()
+        return JsonResponse({'message': f'Başarıyla kaydedildi! Kart sahibi ile müşteri ismi uyuşmadığı için 3. kişi kontrolü sonrası Leaseflex sistemine otomatik olarak aktarılacak.','status':'success'}, status=200)
