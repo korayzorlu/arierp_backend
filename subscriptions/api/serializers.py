@@ -131,6 +131,7 @@ class MenuItemListSerializer(serializers.Serializer):
                 ]},
                 {"type" : "sub_menu", "class" : ["default"], "label" : "Sanal Pos", "icon" : "description", "items" : [
                     {"type" : "item", "class" : ["default"], "label" : "Sanal Pos Hareketleri", "icon" : "description", "route" : "/vpos-transactions"},
+                    {"type" : "item", "class" : ["default"], "label" : "Entegrasyon Hata Raporu", "icon" : "description", "route" : "/vpos-transactions-error-report"},
                 ]},
                 #{"type" : "item", "class" : ["default"], "label" : "Özet", "icon" : "description", "route" : "/finance-summary"},
             ]},

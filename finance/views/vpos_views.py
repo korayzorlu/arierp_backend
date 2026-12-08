@@ -15,7 +15,7 @@ from dateutil import parser as dateutil_parser
 from utils.mixins import CompanyOwnershipRequiredMixin
 
 from finance.models import *
-from finance.utils.vpos_utils import is_valid_vpos_transaction_data, add_vpos_transation,add_vpos_transation_test,send_vpos_transation_to_leaseflex_test,compare_names,NameMatch,send_vpos_transation_to_leaseflex
+from finance.utils.vpos_utils import *
 from common.models import ImportProcess,ExportProcess,ExchangeRate
 from common.utils.import_utils import BaseImporter
 from common.utils.export_utils import BaseExporter
@@ -58,26 +58,10 @@ class AddVPosTransactionView(View):
             return JsonResponse({'message': 'VPOS işlemi kaydedilemedi!','status':'error'}, status=400)
         
         if obj:
-            if data.get('IkinciAd') and data.get('IkinciAd') != ".":
-                third_person_result = compare_names(isim=f"{data.get('Ad')} {data.get('IkinciAd')}", soyisim=data.get('SoyAd'), kart_sahibi=data.get('KartAdSoyad'))
-            else:
-                third_person_result = compare_names(isim=data.get('Ad'), soyisim=data.get('SoyAd'), kart_sahibi=data.get('KartAdSoyad'))
+            control, control_response = third_person_control(data,obj)
+            if not control:
+                return control_response
             
-            if third_person_result == NameMatch.REVIEW:
-                #İnceleme gerekli: Ad ve Soyad ile Kart Ad Soyad benzer ama tam olarak eşleşmiyor.
-                scan_result = check_third_person_status_vpos(data.get('KartAdSoyad'))
-                create_third_person_vpos(obj,scan_result)
-                obj.response_message = "Müşteri ismi ile kart sahibi ismi tam olarak eşleşmediği için 3. kişi kontrolü sonrası Leaseflex sistemine otomatik olarak aktarılacak."
-                obj.save()
-                return JsonResponse({'message': f'Başarıyla kaydedildi! Kart sahibi ile müşteri ismi uyuşmadığı için 3. kişi kontrolü sonrası Leaseflex sistemine otomatik olarak aktarılacak.','status':'success'}, status=200)
-            elif third_person_result == NameMatch.NO_MATCH:
-                #Farklı kişi: Ad ve Soyad ile Kart Ad Soyad eşleşmiyor.
-                scan_result = check_third_person_status_vpos(data.get('KartAdSoyad'))
-                create_third_person_vpos(obj,scan_result)
-                obj.response_message = "Müşteri ismi ile kart sahibi ismi uyuşmadığı için 3. kişi kontrolü sonrası Leaseflex sistemine otomatik olarak aktarılacak."
-                obj.save()
-                return JsonResponse({'message': f'Başarıyla kaydedildi! Kart sahibi ile müşteri ismi uyuşmadığı için 3. kişi kontrolü sonrası Leaseflex sistemine otomatik olarak aktarılacak.','status':'success'}, status=200)
-
             sent, response_message = send_vpos_transation_to_leaseflex(obj.uuid)
 
             if not sent:
@@ -108,7 +92,15 @@ class AddVPosTransactionTestView(View):
         if not obj:
             return JsonResponse({'message': 'VPOS işlemi kaydedilemedi!','status':'error'}, status=400)
 
-        sent, response_message = send_vpos_transation_to_leaseflex_test(obj.uuid)
+        if settings.DEBUG:
+            control, control_response = third_person_control(data,obj)
+            if not control:
+                return control_response
+
+        if settings.DEBUG:
+            sent, response_message = None, "Test modunda olduğundan dolayı Leaseflex'e gönderilmedi."
+        else:
+            sent, response_message = send_vpos_transation_to_leaseflex_test(obj.uuid)
 
         if not sent:
             obj.status = Statuses.REJECTED

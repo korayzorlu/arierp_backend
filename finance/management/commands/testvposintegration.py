@@ -26,63 +26,66 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         print("processing...")
 
-        url = "http://localhost:8000/api/finance/add_vpos_transaction/"
+        url = "http://localhost:8000/api/finance/add_vpos_transaction_test/"
 
         payload = {
-            "CompanyId": "8ca8cc74-02d6-417e-bd4c-6568286187a3",
-            "ValidationKey": "789ABC_xY2pQ9kL5mN8oR3sT6uV1wX4zE7fG",
-            "UserName": "username",
-            "Password": "password",
-            "ProcessDate": "2026-03-24T12:35:58Z",
-            "MusteriTipi": 2,
-            "PaidAmount": 150000.00,
-            "CurrencyCode": "TL",
-            "LeasePostingGroupId": True,
-            "FirmaAdi": "Örnek Firma A.Ş.",
-            "KurumTipi": "LimitedSirketi",
-            "VergiDairesi": "Kadıköy",
-            "VergiNo": "1234567890",
-            "WebSitesi": "https://ornekfirma.com",
-            "Adres": "Atatürk Cad. No:1",
-            "Ulke": "Türkiye",
-            "Sehir": "İstanbul",
-            "Ilce": "Kadıköy",
-            "Posta": "34710",
-            "IletisimList": [
-                { "IletisimTuru": "Telefon", "IletisimDegeri": "+905001234567" },
-                { "IletisimTuru": "Email", "IletisimDegeri": "info@ornekfirma.com" }
-            ],
-
-            "KartAdSoyad": "LÜTFÜ ÇAKMAK",
-            "Ad": "AHMET",
-            "IkinciAd": "",
-            "OrtaAd": "",
-            "SoyAd": "ÖZCAN",
-            "Cinsiyet": "E",
-            "TCKimlikNo": "43190097924",
-            "PasaportNo": "",
-            "Uyruk": "TC",
-            "DogumTarih": "1990-05-15",
-            "VergiDairesi_Birey": "Kadıköy",
-            "VergiNo_Birey": "1234567890",
-            "Adres_Birey": "Atatürk Cad. No:1",
-            "Ulke_Birey": "Türkiye",
-            "Sehir_Birey": "İstanbul",
-            "Ilce_Birey": "Kadıköy",
-            "Posta_Birey": "34710",
-            "IletisimList_Birey": [
-                { "IletisimTuru": "Telefon", "IletisimDegeri": "+905001234567" },
-                { "IletisimTuru": "Email", "IletisimDegeri": "cemil@email.com" }
-            ],
-            "Telefon": "+905001234567",
-            "EMail": "info@ornekfirma.com",
+            "Ad": "AYANA TURİZM SEYAHAT DANIŞMANLIK SANAYİ VE TİCARET",
             "Fax": "",
+            "Ilce": "MERAM",
+            "Ulke": "TÜRKİYE",
+            "Adres": "yorgancı mah hamamlı sok no: 2a iç kapı no: 1",
+            "EMail": "mehmethan42@hotmail.com",
+            "Posta": "42",
+            "Sehir": "KONYA",
+            "SoyAd": "LİMİTEDŞİRKET",
+            "Uyruk": "",
+            "Telefon": "5322882606",
+            "VergiNo": "1080741026",
             "BankCode": "B000471",
-            "ContractCode": "68907",
+            "Cinsiyet": "",
+            "FirmaAdi": "AYANA TURİZM SEYAHAT DANIŞMANLIK SANAYİ VE TİCARET LİMİTEDŞİRKETİ",
+            "IkinciAd": "",
+            "Password": "1234",
+            "UserName": "VisualPos",
+            "CompanyId": "8ca8cc74-02d6-417e-bd4c-6568286187a3",
+            "KurumTipi": "1",
+            "WebSitesi": "",
+            "DogumTarih": "1980-1-1",
+            "Ilce_Birey": "MERAM",
+            #"PaidAmount": 9743.12,
+            "PaidAmount": 343.98,
+            "PasaportNo": "",
+            "TCKimlikNo": "1080741026",
+            "Ulke_Birey": "TÜRKİYE",
+            "Adres_Birey": "yorgancı mah hamamlı sok no: 2a iç kapı no: 1",
+            "KartAdSoyad": "FARUK AKGEZEN",
+            "TaksitNo": 1,
+            "MusteriTipi": 1,
+            "Posta_Birey": "42",
+            "ProcessDate": "2026-11-17T11:19:16.9252491+03:00",
+            "Sehir_Birey": "KONYA",
+            "ContractCode": "70725.1.0",
             "CurrencyCode": "TL",
-            "ExtTransactionId": "15618974841"
+            "IletisimList": [
+                {
+                    "IletisimTuru": "5",
+                    "IletisimDegeri": "0 532 288 26 06"
+                }
+            ],
+            "VergiDairesi": "MEVLANA",
+            "ValidationKey": "789ABC_xY2pQ9kL5mN8oR3sT6uV1wX4zE7fG",
+            "VergiNo_Birey": "1080741026",
+            "ExtTransactionId": "8798798495498",
+            "IletisimList_Birey": [
+                {
+                    "IletisimTuru": "5",
+                    "IletisimDegeri": "0 532 288 26 06"
+                }
+            ],
+            "VergiDairesi_Birey": "MEVLANA",
+            "LeasePostingGroupId": False
         }
-
+        
         response = requests.post(url, json=payload)
         print(response.status_code, response.json())
 

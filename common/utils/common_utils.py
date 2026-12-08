@@ -419,3 +419,29 @@ def get_month_name(month):
                 return "Aralık"
 
     return None
+
+def lease_flex_request_to_list(value: str | None) -> list[dict]:
+    if not value:
+         return []
+    
+    decoder = json.JSONDecoder()
+    result = []
+    position = 0
+
+    while position < len(value):
+        start = value.find("{", position)
+        if start == -1:
+            break
+
+        try:
+            item, end = decoder.raw_decode(value, start)
+        except json.JSONDecodeError:
+            position = start + 1
+            continue
+
+        if isinstance(item, dict):
+            result.append(item)
+
+        position = end
+
+    return result

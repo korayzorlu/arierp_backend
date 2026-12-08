@@ -272,92 +272,58 @@ class UpdateVPosThirdPersonStatusView(LoginRequiredMixin,View):
         if not obj:
             return JsonResponse({'message': 'Bir hata oluştu!','status':'error'}, status=400)
 
-        vpos_transaction = obj.vpos_transaction
+        vpos_transactions = obj.vpos_transactions.select_related().all()
 
-        if not vpos_transaction:
+        if not vpos_transactions:
             return JsonResponse({'message': 'Bu sorguya ilişkin sanal pos ödeme kaydı bulunamadı!','status':'error'}, status=400)
-
-        commission_obj = ThirdPerson.objects.filter(vpos_transaction__ext_transaction_id=obj.vpos_transaction.ext_transaction_id,vpos_transaction__lease_posting_group_id=False).first()
-        vpos_transaction_commission = commission_obj.vpos_transaction if commission_obj else None
 
         if data.get('status') == 'cleared':
             if obj.third_person_third_person_documents.all().exists() or obj.is_customer_sent:
                 obj.status = 'cleared'
 
-                if vpos_transaction.ikinci_ad and vpos_transaction.ikinci_ad != ".":
-                    customer = f"{vpos_transaction.ad} {vpos_transaction.ikinci_ad} {vpos_transaction.soyad}"
-                else:
-                    customer = f"{vpos_transaction.ad} {vpos_transaction.soyad}"
-        
-                email_payload = {
-                    "type": "vpos",
-                    "name": obj.name,
-                    "tc_vkn_no": obj.tc_vkn_no,
-                    "customer": customer if vpos_transaction.ad else "",
-                    "date": vpos_transaction.process_date.strftime("%d.%m.%Y") if vpos_transaction.process_date else "",
-                    "description": f"{vpos_transaction.contract_code} No'lu sözleşme, {customer} adına yapılan ödeme." if vpos_transaction.contract_code else ""
-                }
+                for vpos_transaction in vpos_transactions:
+                    if vpos_transaction.ikinci_ad and vpos_transaction.ikinci_ad != ".":
+                        customer = f"{vpos_transaction.ad} {vpos_transaction.ikinci_ad} {vpos_transaction.soyad}"
+                    else:
+                        customer = f"{vpos_transaction.ad} {vpos_transaction.soyad}"
+            
+                    email_payload = {
+                        "type": "vpos",
+                        "name": obj.name,
+                        "tc_vkn_no": obj.tc_vkn_no,
+                        "customer": customer if vpos_transaction.ad else "",
+                        "date": vpos_transaction.process_date.strftime("%d.%m.%Y") if vpos_transaction.process_date else "",
+                        "description": f"{vpos_transaction.contract_code} No'lu sözleşme, {customer} adına yapılan ödeme." if vpos_transaction.contract_code else ""
+                    }
 
-                send_email_for_third_person_to_cleared(email_payload)
+                    send_email_for_third_person_to_cleared(email_payload)
 
-                sent, response_message = send_vpos_transation_to_leaseflex(vpos_transaction.uuid)
-                
-                if not sent:
-                    vpos_transaction.status = Statuses.REJECTED
-                    vpos_transaction.last_error = response_message
-                    vpos_transaction.save()
-    
-                vpos_transaction.status = Statuses.SENT
-                vpos_transaction.response_message = response_message
-                vpos_transaction.save()
-
-                #komisyon
-                if commission_obj:
-                    commission_obj.status = 'cleared'
-                if vpos_transaction_commission:
-                    sent_commission, response_message_commission = send_vpos_transation_to_leaseflex(vpos_transaction_commission.uuid)
+                    if settings.DEBUG:
+                        sent, response_message = None, "Test modunda olduğundan dolayı Leaseflex'e gönderilmedi."
+                    else:
+                        sent, response_message = send_vpos_transation_to_leaseflex(vpos_transaction.uuid)
                     
-                    if not sent_commission:
-                        vpos_transaction_commission.status = Statuses.REJECTED
-                        vpos_transaction_commission.last_error = response_message_commission
-                        vpos_transaction_commission.save()
+                    if not sent:
+                        vpos_transaction.status = Statuses.REJECTED
+                        vpos_transaction.last_error = response_message
+                        vpos_transaction.save()
         
-                    vpos_transaction_commission.status = Statuses.SENT
-                    vpos_transaction_commission.response_message = response_message_commission
-                    vpos_transaction_commission.save()
+                    vpos_transaction.status = Statuses.SENT
+                    vpos_transaction.response_message = response_message
+                    vpos_transaction.save()
             else:
                 obj.status = 'need_document'
-                #komisyon
-                if commission_obj:
-                    commission_obj.status = 'need_document'
         elif data.get('status') == 'need_document':
             obj.status = data.get('status')
-            #komisyon
-            if commission_obj:
-                commission_obj.status = data.get('status')
         elif data.get('status') == 'collection_denied':
             obj.status = data.get('status')
             obj.is_customer_sent = False
-            vpos_transaction.status = Statuses.UNKNOWN
-            vpos_transaction.save()
-            #komisyon
-            if commission_obj:
-                commission_obj.status = data.get('status')
-                commission_obj.is_customer_sent = False
-            if vpos_transaction_commission:
-                vpos_transaction_commission.status = Statuses.UNKNOWN
-                vpos_transaction_commission.save()
-            
+            for vpos_transaction in vpos_transactions:
+                vpos_transaction.status = Statuses.UNKNOWN
+                vpos_transaction.save()
         else:
             obj.status = data.get('status') if data.get('status') == 'flagged' else 'need_document'
-            #komisyon
-            if commission_obj:
-                commission_obj.status = data.get('status') if data.get('status') == 'flagged' else 'need_document'
         obj.save()
-
-        #komisyon
-        if commission_obj:
-            commission_obj.save()
 
         return JsonResponse({'message': 'Durum değiştirildi!','status':'success'}, status=200)
 
@@ -415,12 +381,10 @@ class ImportVPosThirdPersonDocumentsView(LoginRequiredMixin,View):
         if not obj:
             return JsonResponse({'message': 'Bir hata oluştu!','status':'error'}, status=400)
 
-        vpos_transaction = obj.vpos_transaction
-        if not vpos_transaction:
-            return JsonResponse({'message': 'Bu sorguya ilişkin sanal pos ödeme kaydı bulunamadı!','status':'error'}, status=400)
+        vpos_transactions = obj.vpos_transactions.select_related().all()
 
-        commission_obj = ThirdPerson.objects.filter(vpos_transaction__ext_transaction_id=obj.vpos_transaction.ext_transaction_id,vpos_transaction__lease_posting_group_id=False).first()
-        vpos_transaction_commission = commission_obj.vpos_transaction if commission_obj else None
+        if not vpos_transactions:
+            return JsonResponse({'message': 'Bu sorguya ilişkin sanal pos ödeme kaydı bulunamadı!','status':'error'}, status=400)
         
         ThirdPersonDocument.objects.create(
             company = active_company.company,
@@ -432,56 +396,37 @@ class ImportVPosThirdPersonDocumentsView(LoginRequiredMixin,View):
         obj.status = 'cleared'
         obj.save()
 
-        #komisyon
-        if commission_obj:
-            ThirdPersonDocument.objects.create(
-                company = active_company.company,
-                third_person = commission_obj,
-                label = file.name,
-                file = file,
-            )
-            commission_obj.status = 'cleared'
-            commission_obj.save()
+        for vpos_transaction in vpos_transactions:
+            if settings.DEBUG:
+                sent, response_message = None, "Test modunda olduğundan dolayı Leaseflex'e gönderilmedi."
+            else:
+                sent, response_message = send_vpos_transation_to_leaseflex(vpos_transaction.uuid)
+                            
+            if not sent:
+                vpos_transaction.status = Statuses.REJECTED
+                vpos_transaction.last_error = response_message
+                vpos_transaction.save()
 
-        sent, response_message = send_vpos_transation_to_leaseflex(vpos_transaction.uuid)
-                        
-        if not sent:
-            vpos_transaction.status = Statuses.REJECTED
-            vpos_transaction.last_error = response_message
+            vpos_transaction.status = Statuses.SENT
+            vpos_transaction.response_message = response_message
             vpos_transaction.save()
 
-        vpos_transaction.status = Statuses.SENT
-        vpos_transaction.response_message = response_message
-        vpos_transaction.save()
+            if vpos_transaction.ikinci_ad and vpos_transaction.ikinci_ad != ".":
+                customer = f"{vpos_transaction.ad} {vpos_transaction.ikinci_ad} {vpos_transaction.soyad}"
+            else:
+                customer = f"{vpos_transaction.ad} {vpos_transaction.soyad}"
 
-        if vpos_transaction.ikinci_ad and vpos_transaction.ikinci_ad != ".":
-            customer = f"{vpos_transaction.ad} {vpos_transaction.ikinci_ad} {vpos_transaction.soyad}"
-        else:
-            customer = f"{vpos_transaction.ad} {vpos_transaction.soyad}"
+            email_payload = {
+                "type": "vpos",
+                "name": obj.name,
+                "tc_vkn_no": obj.tc_vkn_no,
+                "customer": customer if vpos_transaction.ad else "",
+                "date": vpos_transaction.process_date.strftime("%d.%m.%Y") if vpos_transaction.process_date else "",
+                "description": f"{vpos_transaction.contract_code} No'lu sözleşme, {customer} adına yapılan ödeme." if vpos_transaction.contract_code else ""
+            }
 
-        email_payload = {
-            "type": "vpos",
-            "name": obj.name,
-            "tc_vkn_no": obj.tc_vkn_no,
-            "customer": customer if vpos_transaction.ad else "",
-            "date": vpos_transaction.process_date.strftime("%d.%m.%Y") if vpos_transaction.process_date else "",
-            "description": f"{vpos_transaction.contract_code} No'lu sözleşme, {customer} adına yapılan ödeme." if vpos_transaction.contract_code else ""
-        }
-
-        send_email_for_third_person_cleared(email_payload)
-
-        #komisyon
-        if commission_obj:
-            sent_commission, response_message_commission = send_vpos_transation_to_leaseflex(vpos_transaction_commission.uuid)
-                                    
-            if not sent:
-                vpos_transaction_commission.status = Statuses.REJECTED
-                vpos_transaction_commission.last_error = response_message
-                vpos_transaction_commission.save()
-
-            vpos_transaction_commission.status = Statuses.SENT
-            vpos_transaction_commission.response_message = response_message
-            vpos_transaction_commission.save()
+            if vpos_transaction.lease_posting_group_id == True:
+                send_email_for_third_person_cleared(email_payload)
         
         return JsonResponse({'message': 'Dosya başarıyla yüklendi!','status':'success'}, status=200)
 

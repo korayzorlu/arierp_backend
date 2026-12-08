@@ -71,7 +71,7 @@ class ThirdPersonListSerializer(serializers.Serializer):
     is_customer_sent = serializers.BooleanField()
     customer_sender = serializers.SerializerMethodField()
     is_vpos = serializers.BooleanField()
-    vpos_transaction = serializers.SerializerMethodField()
+    vpos_transactions = serializers.SerializerMethodField()
     
     def get_companyId(self, obj):
         return obj.company.id if obj.company else ''
@@ -123,16 +123,32 @@ class ThirdPersonListSerializer(serializers.Serializer):
                 finmaks_transactions.append(finmaks_transaction)
         return finmaks_transactions
 
-    def get_vpos_transaction(self, obj):
-        return {
-            "id": obj.vpos_transaction.uuid if obj.vpos_transaction else "",
-            "name": obj.vpos_transaction.kart_sahibi_ad_soyad if obj.vpos_transaction else "",
-            "contract_code": obj.vpos_transaction.contract_code if obj.vpos_transaction else "",
-            "customer_name": f"{obj.vpos_transaction.ad} {obj.vpos_transaction.soyad}" if obj.vpos_transaction else "",
-            "amount": obj.vpos_transaction.paid_amount if obj.vpos_transaction else "",
-            "currency": obj.vpos_transaction.currency.code if obj.vpos_transaction and obj.vpos_transaction.currency else "",
-            "transaction_date": obj.vpos_transaction.process_date.strftime("%d.%m.%Y %H:%M") if obj.vpos_transaction and obj.vpos_transaction.process_date else "",
-            }
+    def get_vpos_transactions(self, obj):
+        vpos_transactions = []
+        vpt_objs = obj.vpos_transactions.filter(lease_posting_group_id=True).order_by('-process_date','ext_transaction_id')
+        if vpt_objs:
+            for vpt_obj in vpt_objs:
+                vpos_transactions.append({
+                    "id": vpt_obj.uuid if vpt_obj else "",
+                    "name": vpt_obj.kart_sahibi_ad_soyad if vpt_obj else "",
+                    "contract_code": vpt_obj.contract_code if vpt_obj else "",
+                    "customer_name": f"{vpt_obj.ad} {vpt_obj.soyad}" if vpt_obj else "",
+                    "amount": vpt_obj.paid_amount if vpt_obj else "",
+                    "currency": vpt_obj.currency.code if vpt_obj and vpt_obj.currency else "",
+                    "transaction_date": vpt_obj.process_date.strftime("%d.%m.%Y %H:%M") if vpt_obj and vpt_obj.process_date else "",
+                })
+        return vpos_transactions
+
+    # def get_vpos_transaction(self, obj):
+    #     return {
+    #         "id": obj.vpos_transaction.uuid if obj.vpos_transaction else "",
+    #         "name": obj.vpos_transaction.kart_sahibi_ad_soyad if obj.vpos_transaction else "",
+    #         "contract_code": obj.vpos_transaction.contract_code if obj.vpos_transaction else "",
+    #         "customer_name": f"{obj.vpos_transaction.ad} {obj.vpos_transaction.soyad}" if obj.vpos_transaction else "",
+    #         "amount": obj.vpos_transaction.paid_amount if obj.vpos_transaction else "",
+    #         "currency": obj.vpos_transaction.currency.code if obj.vpos_transaction and obj.vpos_transaction.currency else "",
+    #         "transaction_date": obj.vpos_transaction.process_date.strftime("%d.%m.%Y %H:%M") if obj.vpos_transaction and obj.vpos_transaction.process_date else "",
+    #         }
 class ThirdPersonDocumentListSerializer(serializers.Serializer):
     id = serializers.CharField(source = "uuid")
     companyId = serializers.SerializerMethodField()

@@ -101,13 +101,13 @@ def fetch_vpos_smartis():
     params={
         "take": 100,
         "page": 1,
-        "startDate": "2026-11-10",
-        "endDate": "2026-11-24"
-        # "approved": 1,
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-06",
+        "approved": 1,
         # "status": 0,
     }
     headers = {"Authorization": f"Bearer {token}"}
-    response = requests.get(url, headers=headers)
+    response = requests.get(url, headers=headers,params=params)
     
     if response.status_code == 200:
         return response.json()['data']
@@ -299,7 +299,7 @@ def add_vpos_transation_test(data):
 
     obj = VPosTransaction.objects.create(
         company = company,
-        source = data.get('ValidationKey') == settings.VPOS_VALIDATION_KEY_APP if Sources.APP else Sources.WEB,
+        source = Sources.APP if data.get('ValidationKey') == settings.VPOS_VALIDATION_KEY_APP else Sources.WEB,
         payload = cleared_data,
         status = Statuses.PENDING,    
         process_date = process_date,
@@ -476,11 +476,13 @@ def third_person_control(data,obj):
         create_third_person_vpos(obj,scan_result)
         obj.response_message = "Müşteri ismi ile kart sahibi ismi tam olarak eşleşmediği için 3. kişi kontrolü sonrası Leaseflex sistemine otomatik olarak aktarılacak."
         obj.save()
-        return JsonResponse({'message': f'Başarıyla kaydedildi! Kart sahibi ile müşteri ismi uyuşmadığı için 3. kişi kontrolü sonrası Leaseflex sistemine otomatik olarak aktarılacak.','status':'success'}, status=200)
+        return False, JsonResponse({'message': f'Başarıyla kaydedildi! Kart sahibi ile müşteri ismi uyuşmadığı için 3. kişi kontrolü sonrası Leaseflex sistemine otomatik olarak aktarılacak.','status':'success'}, status=200)
     elif third_person_result == NameMatch.NO_MATCH:
         #Farklı kişi: Ad ve Soyad ile Kart Ad Soyad eşleşmiyor.
         scan_result = check_third_person_status_vpos(data.get('KartAdSoyad'))
         create_third_person_vpos(obj,scan_result)
         obj.response_message = "Müşteri ismi ile kart sahibi ismi uyuşmadığı için 3. kişi kontrolü sonrası Leaseflex sistemine otomatik olarak aktarılacak."
         obj.save()
-        return JsonResponse({'message': f'Başarıyla kaydedildi! Kart sahibi ile müşteri ismi uyuşmadığı için 3. kişi kontrolü sonrası Leaseflex sistemine otomatik olarak aktarılacak.','status':'success'}, status=200)
+        return False, JsonResponse({'message': f'Başarıyla kaydedildi! Kart sahibi ile müşteri ismi uyuşmadığı için 3. kişi kontrolü sonrası Leaseflex sistemine otomatik olarak aktarılacak.','status':'success'}, status=200)
+
+    return True, None

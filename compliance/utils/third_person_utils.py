@@ -10,6 +10,7 @@ import time
 from datetime import datetime,date
 
 from partners.models import Partner
+from compliance.models import *
 
 def create_third_person(self,scan_result):
     if self.name is not None and self.name != "" and self.name != "None":
@@ -79,16 +80,37 @@ def create_third_person_vpos(self,scan_result):
         except Exception as e:
             print(f"Error sending email for third person document: {e}")
 
-    new_obj = ThirdPerson.objects.create(
-        company=self.company,
-        name=self.kart_sahibi_ad_soyad,
-        status=status,
-        results=scan_result["details"] if scan_result["details"] else None,
-        vpos_transaction = self,
-        is_vpos = True
-    )
+    old_obj = None
+    if self.ext_transaction_id:
+        old_obj = ThirdPerson.objects.filter(vpos_transactions__ext_transaction_id = self.ext_transaction_id).first()
 
-    return {"is_new": True, "status": new_obj.status}
+    if old_obj:
+        old_obj.vpos_transactions.add(self)
+        if scan_result["status"] == 'cleared' and ThirdPersonDocument.objects.filter(third_person=old_obj).exists():
+            old_obj.status = 'pending'
+        elif scan_result["status"] == 'cleared' and not ThirdPersonDocument.objects.filter(third_person=old_obj).exists():
+            old_obj.status = 'need_document'
+        elif scan_result["status"] == 'collection_denied':
+            old_obj.status = status
+
+        old_obj.save()
+
+        return {"is_new": False, "status": old_obj.status}
+    else:
+
+        new_obj = ThirdPerson.objects.create(
+            company=self.company,
+            name=self.kart_sahibi_ad_soyad,
+            status=status,
+            results=scan_result["details"] if scan_result["details"] else None,
+            #vpos_transaction = self,
+            is_vpos = True
+        )
+
+        new_obj.vpos_transactions.add(self)
+        new_obj.save()
+
+        return {"is_new": True, "status": new_obj.status}
 
 def send_email_for_third_person(name,tc_vkn_no,type):       
     def send_outlook_email(subject, message, from_email, recipient_list, attachments=None):

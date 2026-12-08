@@ -72,55 +72,8 @@ def vendor_filter_for_serializers(filter_params):
         return Q(lease__contract__vendor__crm_code=filter_params.get('project'))
 
 
-def finmaks_encrypt_password():
-    url = "http://finmaks.arileasing.com.tr:92/EncryptPass"
-    payload = {"Pass": settings.FINMAKS_PASSWORD}
-    headers = {"Content-Type": "application/json"}
-    response = requests.post(url, params=payload, headers=headers)
-
-    if response.status_code == 200:
-        return response.json().get("Message")
-    else:
-        return response.text
-    
-def get_finmaks_bank_accounts():
-    encrypted_password = finmaks_encrypt_password()
-
-    url = "http://finmaks.arileasing.com.tr:92/BankAccounts"
-    payload = {
-        "username": settings.FINMAKS_USERNAME,
-        "password": encrypted_password,
-        "institutionCode": settings.FINMAKS_INSTITUTION_CODE,
-        "institutionId": settings.FINMAKS_INSTITUTION_ID
-    }
-    headers = {"Content-Type": "application/json"}
-    response = requests.get(url, params=payload, headers=headers)
-    
-    if response.status_code == 200:
-        return {"status": "success", "status_code": 200, "message": response.json().get("InstitutionBankAccounts")}
-    else:
-        return {"status": "error", "status_code": response.status_code, "message": response.text}
-    
-    
-    
-def get_finmaks_transactions():
-    encrypted_password = finmaks_encrypt_password()
-
-    url = "http://finmaks.arileasing.com.tr:92/Transactions"
-    payload = {
-        "username": settings.FINMAKS_USERNAME,
-        "password": encrypted_password,
-        "institutionCode": settings.FINMAKS_INSTITUTION_CODE,
-        "institutionId": settings.FINMAKS_INSTITUTION_ID
-    }
-    headers = {"Content-Type": "application/json"}
-    response = requests.get(url, params=payload, headers=headers)
-    
-    if response.status_code == 200:
-        return {"status": "success", "status_code": 200, "message": response.json().get("BankTransactionList")}
-    else:
-        return {"status": "error", "status_code": response.status_code, "message": response.text}
-    
+  
+# finekra
 def fetch_finekra_token():
     url = "https://finekra-api.sinpas.com.tr/api/Auth/DealerLogin"
     payload = {
@@ -275,7 +228,57 @@ def delete_finekra_bank_account(id):
         return {"status": "success", "status_code": 200, "message": response.json()}
     else:
         return {"status": "error", "status_code": response.status_code, "message": response.text}
+
+
+
+# finmaks
+def finmaks_encrypt_password():
+    url = "http://finmaks.arileasing.com.tr:92/EncryptPass"
+    payload = {"Pass": settings.FINMAKS_PASSWORD}
+    headers = {"Content-Type": "application/json"}
+    response = requests.post(url, params=payload, headers=headers)
+
+    if response.status_code == 200:
+        return response.json().get("Message")
+    else:
+        return response.text
     
+def get_finmaks_bank_accounts():
+    encrypted_password = finmaks_encrypt_password()
+
+    url = "http://finmaks.arileasing.com.tr:92/BankAccounts"
+    payload = {
+        "username": settings.FINMAKS_USERNAME,
+        "password": encrypted_password,
+        "institutionCode": settings.FINMAKS_INSTITUTION_CODE,
+        "institutionId": settings.FINMAKS_INSTITUTION_ID
+    }
+    headers = {"Content-Type": "application/json"}
+    response = requests.get(url, params=payload, headers=headers)
+    
+    if response.status_code == 200:
+        return {"status": "success", "status_code": 200, "message": response.json().get("InstitutionBankAccounts")}
+    else:
+        return {"status": "error", "status_code": response.status_code, "message": response.text}
+          
+def get_finmaks_transactions():
+    encrypted_password = finmaks_encrypt_password()
+
+    url = "http://finmaks.arileasing.com.tr:92/Transactions"
+    payload = {
+        "username": settings.FINMAKS_USERNAME,
+        "password": encrypted_password,
+        "institutionCode": settings.FINMAKS_INSTITUTION_CODE,
+        "institutionId": settings.FINMAKS_INSTITUTION_ID
+    }
+    headers = {"Content-Type": "application/json"}
+    response = requests.get(url, params=payload, headers=headers)
+    
+    if response.status_code == 200:
+        return {"status": "success", "status_code": 200, "message": response.json().get("BankTransactionList")}
+    else:
+        return {"status": "error", "status_code": response.status_code, "message": response.text}
+
 def export_finmaks_bank_account_balances(self):
     queryset = FinmaksBankAccount.objects.select_related().filter()
 
@@ -591,4 +594,5 @@ def export_finmaks_bank_account_balances(self):
     self.process.progress = 100
     #self.process.status = "completed"
     self.process.save()
+
 

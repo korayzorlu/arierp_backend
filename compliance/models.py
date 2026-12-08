@@ -53,6 +53,7 @@ class ThirdPerson(models.Model):
     results = models.JSONField(_("Results"), null=True, blank=True)
     is_vpos = models.BooleanField(default=False)
     vpos_transaction = models.ForeignKey(VPosTransaction, on_delete=models.CASCADE, related_name="vpos_transaction_third_persons", null=True, blank=True)
+    vpos_transactions = models.ManyToManyField(VPosTransaction, related_name='vpos_transactions_third_persons', blank = True)
 
     is_email_sent = models.BooleanField(default=False)
     is_customer_sent = models.BooleanField(default=False)
