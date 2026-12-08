@@ -130,6 +130,7 @@ class ThirdPersonListSerializer(serializers.Serializer):
             for vpt_obj in vpt_objs:
                 vpos_transactions.append({
                     "id": vpt_obj.uuid if vpt_obj else "",
+                    "ext_transaction_id": vpt_obj.ext_transaction_id if vpt_obj else "",
                     "name": vpt_obj.kart_sahibi_ad_soyad if vpt_obj else "",
                     "contract_code": vpt_obj.contract_code if vpt_obj else "",
                     "customer_name": f"{vpt_obj.ad} {vpt_obj.soyad}" if vpt_obj else "",
