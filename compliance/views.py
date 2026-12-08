@@ -296,7 +296,8 @@ class UpdateVPosThirdPersonStatusView(LoginRequiredMixin,View):
                         "description": f"{vpos_transaction.contract_code} No'lu sözleşme, {customer} adına yapılan ödeme." if vpos_transaction.contract_code else ""
                     }
 
-                    send_email_for_third_person_to_cleared(email_payload)
+                    if vpos_transaction.lease_posting_group_id == True:
+                        send_email_for_third_person_to_cleared(email_payload)
 
                     if settings.DEBUG:
                         sent, response_message = None, "Test modunda olduğundan dolayı Leaseflex'e gönderilmedi."
