@@ -573,7 +573,7 @@ def send_vpos_transation_to_leaseflex_bulk_task(company):
     for obj in objs:
         third_person = ThirdPerson.objects.filter(
             Q(is_vpos=True) &
-            Q(vpos_transaction=obj) &
+            Q(vpos_transactions=obj) &
             ~Q(status="cleared")
         ).first()
 
