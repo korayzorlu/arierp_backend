@@ -41,7 +41,7 @@ class ThirdPersonAdmin(admin.ModelAdmin):
 
 @admin.register(ThirdPersonDocument)
 class ThirdPersonDocumentAdmin(admin.ModelAdmin):
-    list_display = ["company","third_person","label"]
+    list_display = ["company","third_person","label","created_date"]
     list_display_links = ["label"]
     search_fields = ["company__name","third_person__name","label"]
     list_filter = []
@@ -59,7 +59,7 @@ class ThirdPersonDocumentAdmin(admin.ModelAdmin):
 
 @admin.register(ThirdPersonFormDocument)
 class ThirdPersonFormDocumentAdmin(admin.ModelAdmin):
-    list_display = ["company","third_person","label"]
+    list_display = ["company","third_person","label","created_date"]
     list_display_links = ["label"]
     search_fields = ["company__name","third_person__name","label"]
     list_filter = []
