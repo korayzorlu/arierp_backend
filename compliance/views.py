@@ -171,6 +171,7 @@ class ImportThirdPersonDocumentsView(LoginRequiredMixin,View):
             third_person = obj,
             label = file.name,
             file = file,
+            user = request.user
         )
 
         obj.status = 'cleared'
@@ -219,6 +220,7 @@ class ImportThirdPersonFormDocumentsView(LoginRequiredMixin,View):
             third_person = obj,
             label = file.name,
             file = file,
+            user = request.user
         )
         
         return JsonResponse({'message': 'Dosya başarıyla yüklendi!','status':'success'}, status=200)
@@ -392,6 +394,7 @@ class ImportVPosThirdPersonDocumentsView(LoginRequiredMixin,View):
             third_person = obj,
             label = file.name,
             file = file,
+            user = request.user
         )
 
         obj.status = 'cleared'
@@ -462,6 +465,7 @@ class ImportVPosThirdPersonFormDocumentsView(LoginRequiredMixin,View):
             third_person = obj,
             label = file.name,
             file = file,
+            user = request.user
         )
         
         return JsonResponse({'message': 'Dosya başarıyla yüklendi!','status':'success'}, status=200)

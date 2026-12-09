@@ -101,9 +101,9 @@ def fetch_vpos_smartis():
     params={
         "take": 100,
         "page": 1,
-        "startDate": "2026-12-04",
-        "endDate": "2026-12-06",
-        "approved": 1,
+        "startDate": "2026-12-01",
+        "endDate": "2026-12-02",
+        "approved": 2,
         # "status": 0,
     }
     headers = {"Authorization": f"Bearer {token}"}

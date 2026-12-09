@@ -9,6 +9,7 @@ import uuid
 from common.models import Status,Currency
 from companies.models import Company
 from finance.models import VPosTransaction
+from users.models import User
 
 # Create your models here.
 
@@ -74,6 +75,8 @@ class ThirdPersonDocument(models.Model):
     label = models.CharField(_("Label"), max_length=250, null=True, blank=True)
     file = models.FileField(_("File"), upload_to='docs/compliance/third_person/documents/', null=True, blank=True, help_text=_("Please upload a file."))
 
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, related_name="user_third_person_documents",blank=True, null=True)
+    
     created_date = models.DateTimeField(auto_now_add=True)
     updated_date = models.DateTimeField(auto_now=True)
 
@@ -87,6 +90,8 @@ class ThirdPersonFormDocument(models.Model):
     third_person = models.ForeignKey(ThirdPerson, on_delete=models.CASCADE, related_name="third_person_third_person_form_documents", null=True, blank=True)
     label = models.CharField(_("Label"), max_length=250, null=True, blank=True)
     file = models.FileField(_("File"), upload_to='docs/compliance/third_person/documents/', null=True, blank=True, help_text=_("Please upload a file."))
+
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, related_name="user_third_person_form_documents",blank=True, null=True)
 
     created_date = models.DateTimeField(auto_now_add=True)
     updated_date = models.DateTimeField(auto_now=True)

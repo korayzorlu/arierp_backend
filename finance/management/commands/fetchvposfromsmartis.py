@@ -37,11 +37,11 @@ class Command(BaseCommand):
                 print("/")
                 leaseflex_requests = lease_flex_request_to_list(item['LeaseFlexRequest'])
                 for leaseflex_request in leaseflex_requests:
-                    if leaseflex_request['ExtTransactionId'] == "45043425570466096358":
-                        leaseflex_request['KartAdSoyad'] = item['KartAdSoyad']
-                        leaseflex_request['TaksitNo'] = item['TaksitNo']
-                        print(leaseflex_request)
-                        print("------")
+                    #if leaseflex_request['ExtTransactionId'] == "45043425570466096358":
+                    leaseflex_request['KartAdSoyad'] = item['KartAdSoyad']
+                    leaseflex_request['TaksitNo'] = item['TaksitNo']
+                    print(leaseflex_request)
+                    print("------")
 
 
         print("done!")
