@@ -6,6 +6,7 @@ from decimal import Decimal
 from datetime import date,timedelta,datetime
 from django.utils import timezone
 
+
 from compliance.models import *
 from .filters import BlackListPersonFilter
     
@@ -88,7 +89,7 @@ class ThirdPersonListSerializer(serializers.Serializer):
                         "label" : document.label,
                         "url" : document.file.url,
                         "user" : document.user.get_full_name() if document.user else "",
-                        "date" : document.created_date.strftime("%d.%m.%Y %H:%M") if document.created_date else "",
+                        "date" : timezone.localtime(document.created_date).strftime("%d.%m.%Y %H:%M") if document.created_date else "",
                     })
             return documents_urls
         else:
@@ -103,7 +104,7 @@ class ThirdPersonListSerializer(serializers.Serializer):
                         "label" : document.label,
                         "url" : document.file.url,
                         "user" : document.user.get_full_name() if document.user else "",
-                        "date" : document.created_date.strftime("%d.%m.%Y %H:%M") if document.created_date else "",
+                        "date" : timezone.localtime(document.created_date).strftime("%d.%m.%Y %H:%M") if document.created_date else "",
                     })
             return documents_urls
         else:
