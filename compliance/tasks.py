@@ -35,7 +35,7 @@ def fetch_black_list_partners(company):
             previous_progress = current_progress
             print(f"{int(current_progress)} %")
 
-        if not BlackListPerson.objects.filter(tc_vkn_passport_no__icontains=str(row['TC/VKN/Pasaport No']), company=company_obj).exists():
+        if not BlackListPerson.objects.filter(name=row['İsim / Ünvan'],tc_vkn_passport_no__icontains=str(row['TC/VKN/Pasaport No']), company=company_obj).exists():
             BlackListPerson.objects.create(
                 company = company_obj,
                 name = str(row['İsim / Ünvan']) if not pd.isna(row['İsim / Ünvan']) else "",
