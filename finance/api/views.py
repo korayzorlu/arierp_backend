@@ -858,17 +858,10 @@ class VPosTransactionList(ModelViewSet, QueryListAPIView):
         
         custom_related_fields = ["company"]
 
-        ids = (
-            VPosTransaction.objects
-            .order_by()  # Meta.ordering varsa GROUP BY'ı bozmasın diye temizler
-            .values('ext_transaction_id')
-            .annotate(min_id=Min('id'))
-            .values('min_id')
-        )
+    
         
         queryset = VPosTransaction.objects.select_related(*custom_related_fields).filter(
-            Q(company = active_company.company if active_company else None) &
-            Q(id__in=ids)
+            Q(company = active_company.company if active_company else None)
         ).order_by(*ordering)
 
         query = self.request.query_params.get('search[value]', None)
