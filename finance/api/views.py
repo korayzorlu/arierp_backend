@@ -1,5 +1,5 @@
 from django.core.validators import EMPTY_VALUES
-from django.db.models import QuerySet, Q,Max,Count,When,Case,BooleanField,Value,F,ExpressionWrapper,DecimalField
+from django.db.models import QuerySet, Q,Max,Count,When,Case,BooleanField,Value,F,ExpressionWrapper,DecimalField,Min
 from django.db.models.functions import Lower,Upper
 from rest_framework import generics
 from rest_framework.filters import OrderingFilter, SearchFilter
@@ -834,8 +834,8 @@ class VPosTransactionList(ModelViewSet, QueryListAPIView):
     serializer_class = VPosTransactionListSerializer
     filterset_class = VPosTransactionFilter
     filter_backends = [OrderingFilter,DjangoFilterBackend]
-    ordering_fields = ['id']
-    ordering = ['-created_date','ext_transaction_id']
+    ordering_fields = ['created_date','ext_transaction_id','id']
+    ordering = ['-created_date','ext_transaction_id','id']
     # pagination_class = DatatablesPagination
     def get_pagination_class(self):
         paginate = self.request.query_params.get('paginate')
@@ -854,13 +854,22 @@ class VPosTransactionList(ModelViewSet, QueryListAPIView):
             return self._cached_queryset
         active_company_uuid = self.request.query_params.get('ac')
         active_company = self.request.user.user_companies.filter(uuid = active_company_uuid).first()
-        ordering = self.request.query_params.get('ordering') or "-created_date"
+        ordering = self.request.query_params.get('ordering') or ["-created_date","ext_transaction_id","id"]
         
         custom_related_fields = ["company"]
 
+        ids = (
+            VPosTransaction.objects
+            .order_by()  # Meta.ordering varsa GROUP BY'ı bozmasın diye temizler
+            .values('ext_transaction_id')
+            .annotate(min_id=Min('id'))
+            .values('min_id')
+        )
+        
         queryset = VPosTransaction.objects.select_related(*custom_related_fields).filter(
-            Q(company = active_company.company if active_company else None)
-        ).order_by(str(ordering))
+            Q(company = active_company.company if active_company else None) &
+            Q(id__in=ids)
+        ).order_by(*ordering)
 
         query = self.request.query_params.get('search[value]', None)
         if query:
