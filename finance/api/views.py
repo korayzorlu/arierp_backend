@@ -1,6 +1,6 @@
 from django.core.validators import EMPTY_VALUES
-from django.db.models import QuerySet, Q,Max,Count,When,Case,BooleanField,Value,F,ExpressionWrapper,DecimalField,Min
-from django.db.models.functions import Lower,Upper
+from django.db.models import QuerySet, Q,Max,Count,When,Case,BooleanField,Value,F,ExpressionWrapper,DecimalField,Min,OuterRef,Subquery,Sum,CharField
+from django.db.models.functions import Lower,Upper,Coalesce
 from rest_framework import generics
 from rest_framework.filters import OrderingFilter, SearchFilter
 from rest_framework_datatables.filters import DatatablesFilterBackend
@@ -33,6 +33,7 @@ from .filters import *
 from finance.utils.finmaks_utils import get_finmaks_bank_accounts,get_finmaks_transactions
 from common.utils.common_utils import normalize,safe_decimal
 from common.models import ExchangeRate
+from finance.models import Statuses
 
 
 
@@ -834,7 +835,7 @@ class VPosTransactionList(ModelViewSet, QueryListAPIView):
     serializer_class = VPosTransactionListSerializer
     filterset_class = VPosTransactionFilter
     filter_backends = [OrderingFilter,DjangoFilterBackend]
-    ordering_fields = ['created_date','ext_transaction_id','id']
+    ordering_fields = ['created_date','ext_transaction_id','id','total_paid_amount','vpos_status']
     ordering = ['-created_date','ext_transaction_id','id']
     # pagination_class = DatatablesPagination
     def get_pagination_class(self):
@@ -858,11 +859,62 @@ class VPosTransactionList(ModelViewSet, QueryListAPIView):
         
         custom_related_fields = ["company"]
 
-    
+        ids = (
+            VPosTransaction.objects
+            .order_by()  # Meta.ordering varsa GROUP BY'ı bozmasın diye temizler
+            .values('ext_transaction_id')
+            .annotate(min_id=Min('id'))
+            .values('min_id')
+        )
         
         queryset = VPosTransaction.objects.select_related(*custom_related_fields).filter(
-            Q(company = active_company.company if active_company else None)
-        ).order_by(*ordering)
+            Q(company = active_company.company if active_company else None) &
+            Q(id__in=ids)
+        )
+
+        # Aynı company + ext_transaction_id grubundaki tüm kayıtlar
+        group = (
+            VPosTransaction.objects
+            .filter(company=OuterRef('company'), ext_transaction_id=OuterRef('ext_transaction_id'))
+            .order_by()  # Meta.ordering GROUP BY'ı bozmasın
+            .values('company', 'ext_transaction_id')
+        )
+
+        status_sq = (
+            group.annotate(
+                c_total=Count('id'),
+                c_sent=Count('id', filter=Q(status=Statuses.SENT)),
+                c_sending=Count('id', filter=Q(status=Statuses.SENDING)),
+                c_rejected=Count('id', filter=Q(status=Statuses.REJECTED)),
+                c_invalid=Count('id', filter=Q(status=Statuses.INVALID)),
+                c_unknown=Count('id', filter=Q(status=Statuses.UNKNOWN)),
+                c_pending=Count('id', filter=Q(status=Statuses.PENDING)),
+            )
+            .annotate(
+                calc_status=Case(
+                    When(c_total=F('c_sent'), then=Value(Statuses.SENT)),
+                    When(c_total=F('c_sending'), then=Value(Statuses.SENDING)),
+                    When(c_total=F('c_rejected'), then=Value(Statuses.REJECTED)),
+                    When(c_total=F('c_invalid'), then=Value(Statuses.INVALID)),
+                    When(c_total=F('c_unknown'), then=Value(Statuses.UNKNOWN)),
+                    When(c_pending__gt=0, then=Value(Statuses.PENDING)),
+                    default=Value(Statuses.UNKNOWN),
+                    output_field=CharField(),
+                )
+            )
+            .values('calc_status')[:1]
+        )
+
+        total_sq = group.annotate(t=Sum('paid_amount')).values('t')[:1]
+        amount_field = DecimalField(max_digits=14, decimal_places=2)
+
+        queryset = queryset.annotate(
+            vpos_status=Subquery(status_sq, output_field=CharField()),
+            total_paid_amount=Coalesce(
+                Subquery(total_sq, output_field=amount_field),
+                Value(0, output_field=amount_field),
+            ),
+        )
 
         query = self.request.query_params.get('search[value]', None)
         if query:

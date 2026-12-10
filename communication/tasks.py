@@ -46,3 +46,7 @@ def send_sms_task(params):
 @shared_task()
 def fetch_calls_task(params):
     fetch_calls_with_voyce(params)
+
+@shared_task()
+def send_email_terminate(params):
+    pass

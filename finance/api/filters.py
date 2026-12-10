@@ -113,9 +113,15 @@ class VPosTransactionFilter(FilterSet):
     ad = CharFilter(field_name='ad', lookup_expr='icontains')
     soyad = CharFilter(field_name='soyad', lookup_expr='icontains')
     contract_code = CharFilter(field_name='contract_code', lookup_expr='icontains')
+    vpos_status = CharFilter(method = 'filter_vpos_status')
 
     class Meta:
         model = VPosTransaction
         fields = ['uuid','ext_transaction_id','status','kart_sahibi_ad_soyad','ad','soyad','contract_code']
+
+    def filter_vpos_status(self, queryset, vpos_status, value):
+        if value == 'all':
+            return queryset
+        return queryset.filter(vpos_status = value)
 
 

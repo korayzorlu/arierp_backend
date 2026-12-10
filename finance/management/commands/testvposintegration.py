@@ -29,7 +29,7 @@ class Command(BaseCommand):
         url = "http://localhost:8000/api/finance/add_vpos_transaction_test/"
 
         payload = {
-            "Ad": "AYANA TURİZM SEYAHAT DANIŞMANLIK SANAYİ VE TİCARET",
+            "Ad": "SELMA",
             "Fax": "",
             "Ilce": "MERAM",
             "Ulke": "TÜRKİYE",
@@ -37,7 +37,7 @@ class Command(BaseCommand):
             "EMail": "mehmethan42@hotmail.com",
             "Posta": "42",
             "Sehir": "KONYA",
-            "SoyAd": "LİMİTEDŞİRKET",
+            "SoyAd": "GÜNDÜZ",
             "Uyruk": "",
             "Telefon": "5322882606",
             "VergiNo": "1080741026",
@@ -52,19 +52,19 @@ class Command(BaseCommand):
             "WebSitesi": "",
             "DogumTarih": "1980-1-1",
             "Ilce_Birey": "MERAM",
-            #"PaidAmount": 9743.12,
-            "PaidAmount": 343.98,
+            #"PaidAmount": 12564.68,
+            "PaidAmount": 556.87,
             "PasaportNo": "",
             "TCKimlikNo": "1080741026",
             "Ulke_Birey": "TÜRKİYE",
             "Adres_Birey": "yorgancı mah hamamlı sok no: 2a iç kapı no: 1",
-            "KartAdSoyad": "FARUK AKGEZEN",
-            "TaksitNo": 1,
+            "KartAdSoyad": "SAMET ÜÇYOL",
+            "TaksitNo": 7,
             "MusteriTipi": 1,
             "Posta_Birey": "42",
             "ProcessDate": "2026-11-17T11:19:16.9252491+03:00",
             "Sehir_Birey": "KONYA",
-            "ContractCode": "70725.1.0",
+            "ContractCode": "68202.1.0",
             "CurrencyCode": "TL",
             "IletisimList": [
                 {
@@ -75,7 +75,7 @@ class Command(BaseCommand):
             "VergiDairesi": "MEVLANA",
             "ValidationKey": "789ABC_xY2pQ9kL5mN8oR3sT6uV1wX4zE7fG",
             "VergiNo_Birey": "1080741026",
-            "ExtTransactionId": "8798798495498",
+            "ExtTransactionId": "64647984961691",
             "IletisimList_Birey": [
                 {
                     "IletisimTuru": "5",

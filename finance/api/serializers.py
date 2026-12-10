@@ -298,6 +298,9 @@ class VPosTransactionListSerializer(serializers.Serializer):
     bank_code = serializers.CharField()
     contract_code = serializers.CharField()
     ext_transaction_id = serializers.CharField()
+    total_paid_amount = serializers.DecimalField(max_digits=14, decimal_places=2, read_only=True)
+    vpos_status = serializers.CharField(read_only=True)
+    vpos_transactions = serializers.SerializerMethodField()
 
 
     def get_companyId(self, obj):
@@ -305,4 +308,36 @@ class VPosTransactionListSerializer(serializers.Serializer):
 
     def get_currency(self, obj):
         return obj.currency.code if obj.currency else ''
+
+    def get_vpos_transactions(self, obj):
+        vpts = VPosTransaction.objects.filter(
+            Q(company=obj.company) &
+            Q(ext_transaction_id=obj.ext_transaction_id)
+        ).order_by('contract_code','-paid_amount').values_list(
+            'uuid',
+            'contract_code',
+            'taksit_no',
+            'paid_amount',
+            'currency__code',
+            'process_date',
+            'status',
+            'response_message',
+            'last_error',
+        )
+
+        for vpt in vpts:
+            vpt_dict = {
+                'uuid': vpt[0],
+                'contract_code': vpt[1],
+                'taksit_no': vpt[2],
+                'paid_amount': vpt[3],
+                'currency': vpt[4],
+                'process_date': vpt[5],
+                'status': vpt[6],
+                'response_message': vpt[7],
+                'last_error': vpt[8],
+            }
+            yield vpt_dict
+
+        return vpt_dict
 
