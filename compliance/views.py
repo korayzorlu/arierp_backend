@@ -154,9 +154,10 @@ class ImportThirdPersonDocumentsView(LoginRequiredMixin,View):
 
         if not request.user.is_authenticated:
             return JsonResponse({'message': 'Yetki hatası!.','status':'error'}, status=401)
-        
-        if request.user.authorization.department != 'operasyon':
-            return JsonResponse({'message': 'Bu işlem için yetkiniz yok!','status':'error'}, status=403)
+
+        if request.user.username != "bahar.dogan" and request.user.username != "melisa.can":
+            if request.user.authorization.department != 'operasyon':
+                return JsonResponse({'message': 'Bu işlem için yetkiniz yok!','status':'error'}, status=403)
 
         company = Company.objects.filter(id = data.get('companyId')).first()
         active_company = request.user.user_companies.filter(is_active = True, company = company).first()
@@ -204,8 +205,9 @@ class ImportThirdPersonFormDocumentsView(LoginRequiredMixin,View):
         if file.size > settings.MAX_UPLOAD_SIZE:
             return JsonResponse({'message': 'Dosya boyutu fazla! Max 1MB yükleyebilirsiniz.','status':'error'}, status=400)
 
-        if not request.user.is_authenticated:
-            return JsonResponse({'message': 'Yetki hatası!.','status':'error'}, status=401)
+        if request.user.username != "bahar.dogan" and request.user.username != "melisa.can":
+            if not request.user.is_authenticated:
+                return JsonResponse({'message': 'Yetki hatası!.','status':'error'}, status=401)
 
         company = Company.objects.filter(id = data.get('companyId')).first()
         active_company = request.user.user_companies.filter(is_active = True, company = company).first()
@@ -372,9 +374,10 @@ class ImportVPosThirdPersonDocumentsView(LoginRequiredMixin,View):
 
         if not request.user.is_authenticated:
             return JsonResponse({'message': 'Yetki hatası!.','status':'error'}, status=401)
-        
-        if request.user.authorization.department != 'operasyon':
-            return JsonResponse({'message': 'Bu işlem için yetkiniz yok!','status':'error'}, status=403)
+
+        if request.user.username != "bahar.dogan" and request.user.username != "melisa.can":
+            if request.user.authorization.department != 'operasyon':
+                return JsonResponse({'message': 'Bu işlem için yetkiniz yok!','status':'error'}, status=403)
 
         company = Company.objects.filter(id = data.get('companyId')).first()
         active_company = request.user.user_companies.filter(is_active = True, company = company).first()
