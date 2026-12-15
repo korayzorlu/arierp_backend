@@ -33,17 +33,30 @@ class Command(BaseCommand):
         data = ["17356", "19176", "27817", "31100", "35324", "38729", "48233", "52288", "56223", "56224", "57502", "57631", "58123", "61226", "61666", "63727", "66389", "66390", "69333", "70555", "71061", "71196", "71763", "71836", "71926", "72210", "72297", "72358", "72438", "72443", "72445", "72451", "72452", "72453", "72454", "72455", "72456", "72457", "72458", "72459", "72460", "72461", "72503", "72504", "72505", "72506", "72507", "72509", "72525", "72526", "72527", "72528", "72529", "72531", "72533", "72534", "72535", "72536", "72537", "72546", "72547", "72548", "72549", "72555", "72556", "72558", "72559", "72560", "72561", "72625", "72626", "72627", "72633", "72635", "72636", "72642", "72643", "72644", "72645", "72652", "72653", "72661", "72662", "72663", "72667", "72676", "72677", "72679", "72732", "72735", "72736", "72744", "72758"]        
         
         objs = Lease.objects.filter(contract__code__in=data,is_last_project=True).order_by('code','-id').distinct('code')
+
+        all_leases = Lease.objects.filter()
+        main_lease_ids = [obj.main_lease_id for obj in all_leases if obj.main_lease_id]
+        all_old_leases = Lease.objects.filter(
+            main_lease_id__in=main_lease_ids
+        ).annotate(
+            lease_id_int=Cast('lease_id', IntegerField())
+        ).only('uuid', 'code', 'main_lease_id').order_by('-lease_id_int')
+        
+        old_leases_map = {}
+        for lease in all_old_leases:
+            old_leases_map.setdefault(lease.main_lease_id, []).append(lease)
         
 
         data = {
             "Sözleşme": [],
             "Kira Planı": [],
+            "Eski Versiyon": [],
+            "Statü": [],
             "Müşteri": [],
             "Müşteri TC/VKN": [],
             "PB": [],
             "Sözleşme Tarihi": [],
             "Vade Sonu Tarihi": [],
-            "Statü": [],
         }
 
         for obj in objs:
@@ -56,6 +69,19 @@ class Command(BaseCommand):
 
             last_installment = Installment.objects.filter(lease=obj,type='5').first()
 
+            old_leases = sorted(
+                old_leases_map.get(obj.main_lease_id, []),
+                key=lambda l: l.main_lease_id,
+                reverse=True
+            )
+    
+            old_lease = None
+    
+            for ol in old_leases:
+                if obj.contract != ol.contract and int(obj.lease_id) > int(ol.lease_id):
+                    old_lease = ol
+                    break
+
             data["Sözleşme"].append(obj.contract.code)
             data["Kira Planı"].append(obj.code)
             data["Müşteri"].append(obj.contract.partner.name if obj.contract.partner else "")
@@ -64,6 +90,7 @@ class Command(BaseCommand):
             data["Sözleşme Tarihi"].append(obj.signature_date.strftime("%d.%m.%Y") if obj.signature_date else "")
             data["Vade Sonu Tarihi"].append(last_installment.payment_date.strftime("%d.%m.%Y") if last_installment and last_installment.payment_date else "")
             data["Statü"].append(obj.get_lease_status_display())
+            data["Eski Versiyon"].append(old_lease.code if old_lease else "")
 
         df = pd.DataFrame(data)
         df = df.drop_duplicates()
