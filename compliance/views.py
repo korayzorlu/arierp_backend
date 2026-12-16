@@ -32,7 +32,7 @@ from finance.utils.vpos_utils import send_vpos_transation_to_leaseflex_test, Sta
 class UpdateThirdPersonStatusView(LoginRequiredMixin,View):
     def post(self, request, *args, **kwargs):
         data = json.loads(request.body)
-
+        
         if request.user.authorization.department != 'kredi_tahsis':
             return JsonResponse({'message': 'Bu işlem için yetkiniz yok!','status':'error'}, status=403)
 
@@ -81,9 +81,9 @@ class UpdateThirdPersonIsEmailSentView(LoginRequiredMixin,View):
     def post(self, request, *args, **kwargs):
         data = json.loads(request.body)
 
-        
-        if request.user.authorization.department != 'operasyon':
-            return JsonResponse({'message': 'Bu işlem için yetkiniz yok!','status':'error'}, status=403)
+        if request.user.username != "bahar.dogan" and request.user.username != "melisa.can":
+            if request.user.authorization.department != 'operasyon':
+                return JsonResponse({'message': 'Bu işlem için yetkiniz yok!','status':'error'}, status=403)
 
         obj = ThirdPerson.objects.select_related().filter(uuid = data.get('id')).first()
         obj.is_email_sent = data.get('is_email_sent')
