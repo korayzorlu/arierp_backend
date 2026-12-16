@@ -7,6 +7,7 @@ from requests.auth import HTTPBasicAuth
 import re
 
 from common.utils.common_utils import catch_name_from_description
+from compliance.models import BlackListPerson
 
 def check_third_person_status(self):
     if self.name is not None and self.name != "" and self.name != "None":
@@ -33,7 +34,99 @@ def check_third_person_status(self):
         ).json()
 
         #print(response["Result"])
-    
+
+        if response["Result"] is None:
+            if BlackListPerson.objects.filter(name=name).exists():
+                response_data = [
+                    {
+                        "Type": "Watchlist",
+                        "ssid": "",
+                        "Basis": None,
+                        "Email": None,
+                        "Links": [],
+                        "Title": None,
+                        "Gender": None,
+                        "Images": [],
+                        "Origin": None,
+                        "Remark": None,
+                        "Country": None,
+                        "Summary": None,
+                        "FullName": name,
+                        "Function": "Yasaklı Listesinde Var",
+                        "Language": None,
+                        "LastName": "",
+                        "LastSeen": None,
+                        "ListedOn": "",
+                        "PepClass": None,
+                        "Position": None,
+                        "BirthDate": None,
+                        "DeathDate": None,
+                        "DeathYear": None,
+                        "Documents": [],
+                        "FirstName": "",
+                        "FirstSeen": None,
+                        "MatchRate": 100,
+                        "MediaData": [],
+                        "ProfileId": "",
+                        "Committees": None,
+                        "DataSource": None,
+                        "EntityType": "",
+                        "FatherName": None,
+                        "IsMatchAka": False,
+                        "MiddleName": None,
+                        "OtherNames": [
+                            {
+                                "Quality": None,
+                                "FullName": name,
+                                "Language": None,
+                                "NameType": "Full Name",
+                                "OtherInformation": None
+                            }
+                        ],
+                        "PepClassId": None,
+                        "ProfileKey": "15459358659065259668",
+                        "ProgramKey": None,
+                        "VesselFlag": None,
+                        "VesselType": None,
+                        "CountryCode": None,
+                        "Designation": None,
+                        "MatchedName": name,
+                        "Nationality": None,
+                        "ProgramName": "",
+                        "SanctionSet": None,
+                        "SubmittedBy": None,
+                        "VesselOwner": None,
+                        "BirthDetails": [],
+                        "BlacklistName": "Yasaklı Listesinde Var",
+                        "CitizenDetail": None,
+                        "HonoricPrefix": None,
+                        "HonoricSuffix": None,
+                        "Justification": None,
+                        "Modifications": [],
+                        "VesselTonnage": None,
+                        "AddressDetails": [],
+                        "ContactDetails": None,
+                        "IsAutoResolved": False,
+                        "LastUpdateDate": None,
+                        "MemberShipData": [],
+                        "VesselCallSign": None,
+                        "BlackListTypeId": None,
+                        "MatchedNameType": "Name",
+                        "LinkedCorporates": [],
+                        "OtherInformation": "",
+                        "RegisteredNumber": None,
+                        "BlacklistFlagCode": "",
+                        "LinkedIndividuals": [],
+                        "ListingInformation": None,
+                        "RecordUniqueNumber": None,
+                        "IsSecondarySanction": False,
+                        "VesselGrossRegisteredTonnage": None
+                    }
+                ]
+                return {"status": "matched", "details": response_data}
+            else:
+                return {"status": "cleared", "details": None}
+
         if len(response["Result"]["Result"]) == 0:
            return {"status": "cleared", "details": None}
         else:
@@ -61,6 +154,98 @@ def check_third_person_status_vpos(name):
         ).json()
 
         #print(response["Result"])
+
+        if response["Result"] is None:
+            if BlackListPerson.objects.filter(name=name).exists():
+                response_data = [
+                    {
+                        "Type": "Watchlist",
+                        "ssid": "",
+                        "Basis": None,
+                        "Email": None,
+                        "Links": [],
+                        "Title": None,
+                        "Gender": None,
+                        "Images": [],
+                        "Origin": None,
+                        "Remark": None,
+                        "Country": None,
+                        "Summary": None,
+                        "FullName": name,
+                        "Function": "Yasaklı Listesinde Var",
+                        "Language": None,
+                        "LastName": "",
+                        "LastSeen": None,
+                        "ListedOn": "",
+                        "PepClass": None,
+                        "Position": None,
+                        "BirthDate": None,
+                        "DeathDate": None,
+                        "DeathYear": None,
+                        "Documents": [],
+                        "FirstName": "",
+                        "FirstSeen": None,
+                        "MatchRate": 100,
+                        "MediaData": [],
+                        "ProfileId": "",
+                        "Committees": None,
+                        "DataSource": None,
+                        "EntityType": "",
+                        "FatherName": None,
+                        "IsMatchAka": False,
+                        "MiddleName": None,
+                        "OtherNames": [
+                            {
+                                "Quality": None,
+                                "FullName": name,
+                                "Language": None,
+                                "NameType": "Full Name",
+                                "OtherInformation": None
+                            }
+                        ],
+                        "PepClassId": None,
+                        "ProfileKey": "15459358659065259668",
+                        "ProgramKey": None,
+                        "VesselFlag": None,
+                        "VesselType": None,
+                        "CountryCode": None,
+                        "Designation": None,
+                        "MatchedName": name,
+                        "Nationality": None,
+                        "ProgramName": "",
+                        "SanctionSet": None,
+                        "SubmittedBy": None,
+                        "VesselOwner": None,
+                        "BirthDetails": [],
+                        "BlacklistName": "Yasaklı Listesinde Var",
+                        "CitizenDetail": None,
+                        "HonoricPrefix": None,
+                        "HonoricSuffix": None,
+                        "Justification": None,
+                        "Modifications": [],
+                        "VesselTonnage": None,
+                        "AddressDetails": [],
+                        "ContactDetails": None,
+                        "IsAutoResolved": False,
+                        "LastUpdateDate": None,
+                        "MemberShipData": [],
+                        "VesselCallSign": None,
+                        "BlackListTypeId": None,
+                        "MatchedNameType": "Name",
+                        "LinkedCorporates": [],
+                        "OtherInformation": "",
+                        "RegisteredNumber": None,
+                        "BlacklistFlagCode": "",
+                        "LinkedIndividuals": [],
+                        "ListingInformation": None,
+                        "RecordUniqueNumber": None,
+                        "IsSecondarySanction": False,
+                        "VesselGrossRegisteredTonnage": None
+                    }
+                ]
+                return {"status": "matched", "details": response_data}
+            else:
+                return {"status": "cleared", "details": None}
     
         if len(response["Result"]["Result"]) == 0:
            return {"status": "cleared", "details": None}
