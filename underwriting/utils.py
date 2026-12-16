@@ -35,7 +35,13 @@ def check_third_person_status(self):
 
         #print(response["Result"])
 
-        if response["Result"] is None:
+        
+        try:
+            if len(response["Result"]["Result"]) == 0:
+                return {"status": "cleared", "details": None}
+            else:
+                return {"status": "matched", "details": ast.literal_eval(str(response["Result"]["Result"]).replace("'", "\x00").replace('"', "'").replace("\x00", '"'))}
+        except:
             if BlackListPerson.objects.filter(name=name).exists():
                 response_data = [
                     {
@@ -126,11 +132,6 @@ def check_third_person_status(self):
                 return {"status": "matched", "details": response_data}
             else:
                 return {"status": "cleared", "details": None}
-
-        if len(response["Result"]["Result"]) == 0:
-           return {"status": "cleared", "details": None}
-        else:
-            return {"status": "matched", "details": ast.literal_eval(str(response["Result"]["Result"]).replace("'", "\x00").replace('"', "'").replace("\x00", '"'))}
     else:
         return {"status": "matched", "details": None}
     
@@ -155,7 +156,12 @@ def check_third_person_status_vpos(name):
 
         #print(response["Result"])
 
-        if response["Result"] is None:
+        try:
+            if len(response["Result"]["Result"]) == 0:
+                return {"status": "cleared", "details": None}
+            else:
+                return {"status": "matched", "details": ast.literal_eval(str(response["Result"]["Result"]).replace("'", "\x00").replace('"', "'").replace("\x00", '"'))}
+        except:
             if BlackListPerson.objects.filter(name=name).exists():
                 response_data = [
                     {
@@ -246,10 +252,5 @@ def check_third_person_status_vpos(name):
                 return {"status": "matched", "details": response_data}
             else:
                 return {"status": "cleared", "details": None}
-    
-        if len(response["Result"]["Result"]) == 0:
-           return {"status": "cleared", "details": None}
-        else:
-            return {"status": "matched", "details": ast.literal_eval(str(response["Result"]["Result"]).replace("'", "\x00").replace('"', "'").replace("\x00", '"'))}
     else:
         return {"status": "matched", "details": None}
