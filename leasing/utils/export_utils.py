@@ -1002,9 +1002,10 @@ def export_active_leases(self):
         else:
             departure_date = localtime(obj.contract.departure_date).strftime("%d.%m.%Y") if obj.contract.departure_date else ""
 
+        contractt = Contract.objects.filter(code=obj.contract.code.split("/")[0]).first()
         data["Teklif"].append(obj.contract.quotation_obj.code if obj.contract.quotation_obj else "")
         data["Sözleşme"].append(obj.contract.code)
-        data["Sözleşme ID"].append(obj.contract.contract_id)
+        data["Sözleşme ID"].append(contractt.contract_id)
         data["Kira Planı"].append(obj.code)
         data["Kira Planı Geçmişi"].append(lease_history)
         data["Müşteri İsmi"].append(obj.contract.partner.name if obj.contract.partner else "")
