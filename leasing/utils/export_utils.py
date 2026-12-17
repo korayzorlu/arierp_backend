@@ -945,9 +945,10 @@ def export_active_leases(self):
         # Q(is_last_project=True)
         # Q(is_last_project_arinet=True)
         # Q(real_estate__isnull=True)
-        Q(is_last_project=True)
-     
-    )
+        Q(is_last_project=True) &
+        Q(item__bddk_code__icontains="GAYRIMENKUL") &
+        ~Q(item__item_group_id="142")
+    ).order_by("-signature_date")
 
     self.process.status = "in_progress"
     self.process.items_count = len(objs)
