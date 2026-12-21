@@ -20,11 +20,12 @@ from lxml import etree
 import unicodedata
 from difflib import SequenceMatcher
 from enum import Enum
+import json,re
 
 
 from finance.models import *
 from common.models import Currency, ExchangeRate
-from common.utils.common_utils import parse_datetime,safe_decimal
+from common.utils.common_utils import parse_datetime,safe_decimal,lease_flex_request_to_list
 from underwriting.utils import check_third_person_status_vpos
 from compliance.utils.third_person_utils import create_third_person_vpos
 
@@ -78,6 +79,32 @@ def compare_names(isim, soyisim, kart_sahibi) -> NameMatch:
 
     return NameMatch.NO_MATCH
 
+def pretty(data):
+    raw, items, pos = data.get("CrmResult") or "", [], 0
+
+    def add_text(text):
+        items.extend(p.strip() for p in re.split(r"<\s*[bh]r\s*/?\s*>|\|", text, flags=re.I) if p.strip())
+
+    for m in re.finditer(r"\{", raw):
+        if m.start() < pos:
+            continue
+        try:
+            obj, end = json.JSONDecoder().raw_decode(raw, m.start())
+        except json.JSONDecodeError:
+            continue
+        add_text(raw[pos:m.start()])
+        items.append(obj)
+        pos = end
+    add_text(raw[pos:])
+
+    # new_data = {**data, "CrmResult": items}
+    new_data_raw = json.dumps({**data, "CrmResult": items}, indent=2, ensure_ascii=False)
+    new_data = json.loads(new_data_raw)
+    #new_data['LeaseFlexRequest'] = lease_flex_request_to_list(new_data['LeaseFlexRequest'])
+
+    return new_data
+    return json.dumps({**data, "CrmResult": items}, indent=2, ensure_ascii=False)
+
 #smartis
 def fetch_smartis_token():
     url = "https://odeme.arileasing.com.tr/api/token"
@@ -94,18 +121,11 @@ def fetch_smartis_token():
     else:
         return response.text
 
-def fetch_vpos_smartis():
+def fetch_vpos_smartis(params):
     token = fetch_smartis_token()
 
     url = "https://odeme.arileasing.com.tr/api/odemeRapor/Liste"
-    params={
-        "take": 100,
-        "page": 1,
-        "startDate": "2026-12-01",
-        "endDate": "2026-12-02",
-        "approved": 2,
-        # "status": 0,
-    }
+    
     headers = {"Authorization": f"Bearer {token}"}
     response = requests.get(url, headers=headers,params=params)
     

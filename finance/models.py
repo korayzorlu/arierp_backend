@@ -220,7 +220,48 @@ class VPosTransaction(models.Model):
 
     def check_password(self, raw_password):
         return check_password(raw_password, self.password)
-    
+
+class VPosTransactionReport(models.Model):
+    uuid = models.UUIDField(default=uuid.uuid4, unique=True)
+    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name="vpos_transaction_reports")
+
+    odeme_list = models.JSONField(encoder=DjangoJSONEncoder, null=True, blank=True)
+    report_id = models.CharField(_("Report ID"), max_length=50, blank=True, null=True)
+    crm_id = models.CharField(_("CRM ID"), max_length=50, blank=True, null=True)
+    bank_order_id = models.CharField(_("Bank Order ID"), max_length=50, blank=True, null=True)
+    taksit_no = models.CharField(_("Taksit No"), max_length=25, blank=True, null=True)
+    operation_project_id = models.CharField(_("Operation Project ID"), max_length=25, blank=True, null=True)
+    amount = models.DecimalField(_("Amount"), default = 0.00, max_digits=14, decimal_places=2)
+    bank_response_code = models.CharField(_("Bank Response Code"), max_length=50, blank=True, null=True)
+    bank_response_text = models.CharField(_("Bank Response Text"), max_length=250, blank=True, null=True)
+    bank_response_full = models.CharField(_("Bank Response Full"), max_length=25, blank=True, null=True)
+    approved = models.CharField(_("Approved"), max_length=25, blank=True, null=True)
+    request_date = models.DateTimeField(_("Request Date"), blank=True, null=True)
+    response_date = models.DateTimeField(_("Response Date"), blank=True, null=True)
+    mpi_reponse = models.CharField(_("MPI Response"), max_length=25, blank=True, null=True)
+    resolve_user_request = models.CharField(_("Resolve User Request"), max_length=140, blank=True, null=True)
+    resolve_user_response = models.CharField(_("Resolve User Response"), max_length=140, blank=True, null=True)
+    finance_request = models.CharField(_("Finance Request"), max_length=140, blank=True, null=True)
+    finance_response = models.CharField(_("Finance Response"), max_length=140, blank=True, null=True)
+    crm_result = models.JSONField(encoder=DjangoJSONEncoder, null=True, blank=True)
+    kira_plani_kodu = models.CharField(_("Kira Planı Kodu"), max_length=25, blank=True, null=True)
+    kapora_odeme = models.CharField(_("Kapora Odeme"), max_length=50, blank=True, null=True)
+    kapora_link_id = models.CharField(_("Kapora Link ID"), max_length=50, blank=True, null=True)
+    leaseflex_request = models.CharField(_("Leaseflex Request"), max_length=500, blank=True, null=True)
+    leaseflex_result = models.JSONField(encoder=DjangoJSONEncoder, null=True, blank=True)
+    kart_ad_soyad = models.CharField(_("Kart Ad Soyad"), max_length=140, blank=True, null=True)
+    is_web = models.BooleanField(default=False)
+    is_leaseflex_success = models.BooleanField(default=False)
+
+    created_date = models.DateTimeField(auto_now_add=True)
+    updated_date = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "VPOS Transaction Reports"
+
+    def __str__(self):
+        return f"{self.bank_order_id} - {self.kart_ad_soyad}"
+
 class VPosIletisim(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, unique=True)
     company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name="vpos_iletisims")

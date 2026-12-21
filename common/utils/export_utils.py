@@ -55,7 +55,7 @@ class BaseExporter():
         "partner": []
     }
 
-    def __init__(self, user_id, app, model_name, file_name, export_url, task_id=None,params=None):
+    def __init__(self, user_id, app, model_name, file_name, export_url, task_id=None,params=None,queryset=None):
         self.user = User.objects.filter(id = int(user_id)).first()
         self.app = app
         self.model_name = model_name
@@ -64,6 +64,7 @@ class BaseExporter():
         self.model = self.get_model()
         self.task_id = task_id
         self.params = params
+        self.queryset=queryset
         self.process = None
         self.df = None
 
@@ -75,7 +76,8 @@ class BaseExporter():
 
     def start_export(self):
         from common.tasks import exportData
-        exportData.delay(self.user.id, self.app, self.model_name, self.file_name, self.export_url,self.params)
+        queryset_ids = list(self.queryset.values_list("id", flat=True)) if self.queryset is not None else None
+        exportData.delay(self.user.id, self.app, self.model_name, self.file_name, self.export_url,self.params,queryset_ids)
 
     def process_export(self):
         self.process = ExportProcess.objects.create(

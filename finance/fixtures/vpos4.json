@@ -1,0 +1,774 @@
+{'OdemeList': [
+        {'ID': 346875, 'BankOrderID': '20718188338871667360', 'OperationProjectId': '67360', 'TaksitNo': '31', 'Amount': '4226,
+            02', 'KiraPlanKodu': '56101.1.0', 'RequestDate': '2026-12-15T20: 37: 15.497', 'CrmResult': 'OperationProjectId: 67360 <br> taksitno: 31 <br> KiraPlanKodu: 56101.1.0 <br> tutar: 4226,
+            02 <br> komisyon: 146,
+            98 <br> total: 15158,
+            39 <br> banka: hb <br> <br><hr><br>{
+                "UserName": "VisualPos",
+                "Password": "1234",
+                "ProcessDate": "2026-12-15T20:38:19.3912644+03:00",
+                "MusteriTipi": 2,
+                "FirmaAdi": null,
+                "KurumTipi": null,
+                "Telefon": "5054665212",
+                "VergiDairesi": null,
+                "VergiNo": null,
+                "EMail": "levent.k@gmail.com",
+                "Fax": null,
+                "WebSitesi": null,
+                "Adres": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke": "TÜRKİYE",
+                "Sehir": "İSTANBUL",
+                "Posta": null,
+                "Ilce": "BAKIRKÖY",
+                "IletisimList": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "Ad": "LEVENT",
+                "IkinciAd": null,
+                "OrtaAd": "",
+                "SoyAd": "KILIÇ",
+                "Cinsiyet": "Bay",
+                "VergiDairesi_Birey": null,
+                "VergiNo_Birey": null,
+                "Uyruk": "1",
+                "PasaportNo": null,
+                "TCKimlikNo": "34687241678",
+                "DogumTarih": "1966-4-20",
+                "Adres_Birey": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke_Birey": "TÜRKİYE",
+                "Sehir_Birey": "İSTANBUL",
+                "Ilce_Birey": "BAKIRKÖY",
+                "Posta_Birey": null,
+                "IletisimList_Birey": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "BankCode": "B000471",
+                "ContractCode": "56101.1.0",
+                "PaidAmount": 4226.02,
+                "CurrencyCode": "TL",
+                "ExtTransactionId": "20718188338871667360",
+                "LeasePostingGroupId": true
+            }|KartAdSoyad:LEVENT KILIÇ|TaksitNo: 31<br><hr><br>api komisyon mesaj: 1 | 146,
+            98TL <br><br><hr><br>{
+                "UserName": "VisualPos",
+                "Password": "1234",
+                "ProcessDate": "2026-12-15T20:38:19.3912644+03:00",
+                "MusteriTipi": 2,
+                "FirmaAdi": null,
+                "KurumTipi": null,
+                "Telefon": "5054665212",
+                "VergiDairesi": null,
+                "VergiNo": null,
+                "EMail": "levent.k@gmail.com",
+                "Fax": null,
+                "WebSitesi": null,
+                "Adres": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke": "TÜRKİYE",
+                "Sehir": "İSTANBUL",
+                "Posta": null,
+                "Ilce": "BAKIRKÖY",
+                "IletisimList": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "Ad": "LEVENT",
+                "IkinciAd": null,
+                "OrtaAd": "",
+                "SoyAd": "KILIÇ",
+                "Cinsiyet": "Bay",
+                "VergiDairesi_Birey": null,
+                "VergiNo_Birey": null,
+                "Uyruk": "1",
+                "PasaportNo": null,
+                "TCKimlikNo": "34687241678",
+                "DogumTarih": "1966-4-20",
+                "Adres_Birey": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke_Birey": "TÜRKİYE",
+                "Sehir_Birey": "İSTANBUL",
+                "Ilce_Birey": "BAKIRKÖY",
+                "Posta_Birey": null,
+                "IletisimList_Birey": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "BankCode": "B000471",
+                "ContractCode": "56101.1.0",
+                "PaidAmount": 146.98,
+                "CurrencyCode": "TL",
+                "ExtTransactionId": "20718188338871667360",
+                "LeasePostingGroupId": false
+            }<br><hr><br> | mailResult:  ', 'LeaseFlexRequest': '{
+                "UserName": "VisualPos",
+                "Password": "1234",
+                "ProcessDate": "2026-12-15T20:38:19.3912644+03:00",
+                "MusteriTipi": 2,
+                "FirmaAdi": null,
+                "KurumTipi": null,
+                "Telefon": "5054665212",
+                "VergiDairesi": null,
+                "VergiNo": null,
+                "EMail": "levent.k@gmail.com",
+                "Fax": null,
+                "WebSitesi": null,
+                "Adres": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke": "TÜRKİYE",
+                "Sehir": "İSTANBUL",
+                "Posta": null,
+                "Ilce": "BAKIRKÖY",
+                "IletisimList": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "Ad": "LEVENT",
+                "IkinciAd": null,
+                "OrtaAd": "",
+                "SoyAd": "KILIÇ",
+                "Cinsiyet": "Bay",
+                "VergiDairesi_Birey": null,
+                "VergiNo_Birey": null,
+                "Uyruk": "1",
+                "PasaportNo": null,
+                "TCKimlikNo": "34687241678",
+                "DogumTarih": "1966-4-20",
+                "Adres_Birey": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke_Birey": "TÜRKİYE",
+                "Sehir_Birey": "İSTANBUL",
+                "Ilce_Birey": "BAKIRKÖY",
+                "Posta_Birey": null,
+                "IletisimList_Birey": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "BankCode": "B000471",
+                "ContractCode": "56101.1.0",
+                "PaidAmount": 4226.02,
+                "CurrencyCode": "TL",
+                "ExtTransactionId": "20718188338871667360",
+                "LeasePostingGroupId": true
+            }|KartAdSoyad:LEVENT KILIÇ|TaksitNo: 31 | {
+                "UserName": "VisualPos",
+                "Password": "1234",
+                "ProcessDate": "2026-12-15T20:38:19.3912644+03:00",
+                "MusteriTipi": 2,
+                "FirmaAdi": null,
+                "KurumTipi": null,
+                "Telefon": "5054665212",
+                "VergiDairesi": null,
+                "VergiNo": null,
+                "EMail": "levent.k@gmail.com",
+                "Fax": null,
+                "WebSitesi": null,
+                "Adres": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke": "TÜRKİYE",
+                "Sehir": "İSTANBUL",
+                "Posta": null,
+                "Ilce": "BAKIRKÖY",
+                "IletisimList": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "Ad": "LEVENT",
+                "IkinciAd": null,
+                "OrtaAd": "",
+                "SoyAd": "KILIÇ",
+                "Cinsiyet": "Bay",
+                "VergiDairesi_Birey": null,
+                "VergiNo_Birey": null,
+                "Uyruk": "1",
+                "PasaportNo": null,
+                "TCKimlikNo": "34687241678",
+                "DogumTarih": "1966-4-20",
+                "Adres_Birey": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke_Birey": "TÜRKİYE",
+                "Sehir_Birey": "İSTANBUL",
+                "Ilce_Birey": "BAKIRKÖY",
+                "Posta_Birey": null,
+                "IletisimList_Birey": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "BankCode": "B000471",
+                "ContractCode": "56101.1.0",
+                "PaidAmount": 146.98,
+                "CurrencyCode": "TL",
+                "ExtTransactionId": "20718188338871667360",
+                "LeasePostingGroupId": false
+            }', 'LeaseFlexResult': ' | ', 'OdemeTarihi': '2026-12-30', 'AmountSalt': 4226.02, 'isWeb': True, 'isLeaseFlexSuccess': True
+        },
+        {'ID': 346876, 'BankOrderID': '20718188338871667360', 'OperationProjectId': '67358', 'TaksitNo': '31', 'Amount': '6082,
+            27', 'KiraPlanKodu': '56103.1.0', 'RequestDate': '2026-12-15T20: 37: 15.497', 'CrmResult': 'OperationProjectId: 67358 <br> taksitno: 31 <br> KiraPlanKodu: 56103.1.0 <br> tutar: 6082,
+            27 <br> komisyon: 211,
+            54 <br> total: 15158,
+            39 <br> banka: hb <br> <br><hr><br>{
+                "UserName": "VisualPos",
+                "Password": "1234",
+                "ProcessDate": "2026-12-15T20:38:19.3912644+03:00",
+                "MusteriTipi": 2,
+                "FirmaAdi": null,
+                "KurumTipi": null,
+                "Telefon": "5054665212",
+                "VergiDairesi": null,
+                "VergiNo": null,
+                "EMail": "levent.k@gmail.com",
+                "Fax": null,
+                "WebSitesi": null,
+                "Adres": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke": "TÜRKİYE",
+                "Sehir": "İSTANBUL",
+                "Posta": null,
+                "Ilce": "BAKIRKÖY",
+                "IletisimList": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "Ad": "LEVENT",
+                "IkinciAd": null,
+                "OrtaAd": "",
+                "SoyAd": "KILIÇ",
+                "Cinsiyet": "Bay",
+                "VergiDairesi_Birey": null,
+                "VergiNo_Birey": null,
+                "Uyruk": "1",
+                "PasaportNo": null,
+                "TCKimlikNo": "34687241678",
+                "DogumTarih": "1966-4-20",
+                "Adres_Birey": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke_Birey": "TÜRKİYE",
+                "Sehir_Birey": "İSTANBUL",
+                "Ilce_Birey": "BAKIRKÖY",
+                "Posta_Birey": null,
+                "IletisimList_Birey": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "BankCode": "B000471",
+                "ContractCode": "56103.1.0",
+                "PaidAmount": 6082.27,
+                "CurrencyCode": "TL",
+                "ExtTransactionId": "20718188338871667360",
+                "LeasePostingGroupId": true
+            }|KartAdSoyad:LEVENT KILIÇ|TaksitNo: 31<br><hr><br>api komisyon mesaj: 1 | 211,
+            54TL <br><br><hr><br>{
+                "UserName": "VisualPos",
+                "Password": "1234",
+                "ProcessDate": "2026-12-15T20:38:19.3912644+03:00",
+                "MusteriTipi": 2,
+                "FirmaAdi": null,
+                "KurumTipi": null,
+                "Telefon": "5054665212",
+                "VergiDairesi": null,
+                "VergiNo": null,
+                "EMail": "levent.k@gmail.com",
+                "Fax": null,
+                "WebSitesi": null,
+                "Adres": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke": "TÜRKİYE",
+                "Sehir": "İSTANBUL",
+                "Posta": null,
+                "Ilce": "BAKIRKÖY",
+                "IletisimList": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "Ad": "LEVENT",
+                "IkinciAd": null,
+                "OrtaAd": "",
+                "SoyAd": "KILIÇ",
+                "Cinsiyet": "Bay",
+                "VergiDairesi_Birey": null,
+                "VergiNo_Birey": null,
+                "Uyruk": "1",
+                "PasaportNo": null,
+                "TCKimlikNo": "34687241678",
+                "DogumTarih": "1966-4-20",
+                "Adres_Birey": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke_Birey": "TÜRKİYE",
+                "Sehir_Birey": "İSTANBUL",
+                "Ilce_Birey": "BAKIRKÖY",
+                "Posta_Birey": null,
+                "IletisimList_Birey": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "BankCode": "B000471",
+                "ContractCode": "56103.1.0",
+                "PaidAmount": 211.54,
+                "CurrencyCode": "TL",
+                "ExtTransactionId": "20718188338871667360",
+                "LeasePostingGroupId": false
+            }<br><hr><br> | mailResult:  ', 'LeaseFlexRequest': '{
+                "UserName": "VisualPos",
+                "Password": "1234",
+                "ProcessDate": "2026-12-15T20:38:19.3912644+03:00",
+                "MusteriTipi": 2,
+                "FirmaAdi": null,
+                "KurumTipi": null,
+                "Telefon": "5054665212",
+                "VergiDairesi": null,
+                "VergiNo": null,
+                "EMail": "levent.k@gmail.com",
+                "Fax": null,
+                "WebSitesi": null,
+                "Adres": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke": "TÜRKİYE",
+                "Sehir": "İSTANBUL",
+                "Posta": null,
+                "Ilce": "BAKIRKÖY",
+                "IletisimList": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "Ad": "LEVENT",
+                "IkinciAd": null,
+                "OrtaAd": "",
+                "SoyAd": "KILIÇ",
+                "Cinsiyet": "Bay",
+                "VergiDairesi_Birey": null,
+                "VergiNo_Birey": null,
+                "Uyruk": "1",
+                "PasaportNo": null,
+                "TCKimlikNo": "34687241678",
+                "DogumTarih": "1966-4-20",
+                "Adres_Birey": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke_Birey": "TÜRKİYE",
+                "Sehir_Birey": "İSTANBUL",
+                "Ilce_Birey": "BAKIRKÖY",
+                "Posta_Birey": null,
+                "IletisimList_Birey": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "BankCode": "B000471",
+                "ContractCode": "56103.1.0",
+                "PaidAmount": 6082.27,
+                "CurrencyCode": "TL",
+                "ExtTransactionId": "20718188338871667360",
+                "LeasePostingGroupId": true
+            }|KartAdSoyad:LEVENT KILIÇ|TaksitNo: 31 | {
+                "UserName": "VisualPos",
+                "Password": "1234",
+                "ProcessDate": "2026-12-15T20:38:19.3912644+03:00",
+                "MusteriTipi": 2,
+                "FirmaAdi": null,
+                "KurumTipi": null,
+                "Telefon": "5054665212",
+                "VergiDairesi": null,
+                "VergiNo": null,
+                "EMail": "levent.k@gmail.com",
+                "Fax": null,
+                "WebSitesi": null,
+                "Adres": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke": "TÜRKİYE",
+                "Sehir": "İSTANBUL",
+                "Posta": null,
+                "Ilce": "BAKIRKÖY",
+                "IletisimList": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "Ad": "LEVENT",
+                "IkinciAd": null,
+                "OrtaAd": "",
+                "SoyAd": "KILIÇ",
+                "Cinsiyet": "Bay",
+                "VergiDairesi_Birey": null,
+                "VergiNo_Birey": null,
+                "Uyruk": "1",
+                "PasaportNo": null,
+                "TCKimlikNo": "34687241678",
+                "DogumTarih": "1966-4-20",
+                "Adres_Birey": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke_Birey": "TÜRKİYE",
+                "Sehir_Birey": "İSTANBUL",
+                "Ilce_Birey": "BAKIRKÖY",
+                "Posta_Birey": null,
+                "IletisimList_Birey": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "BankCode": "B000471",
+                "ContractCode": "56103.1.0",
+                "PaidAmount": 211.54,
+                "CurrencyCode": "TL",
+                "ExtTransactionId": "20718188338871667360",
+                "LeasePostingGroupId": false
+            }', 'LeaseFlexResult': ' | ', 'OdemeTarihi': '2026-12-30', 'AmountSalt': 6082.27, 'isWeb': True, 'isLeaseFlexSuccess': True
+        },
+        {'ID': 346877, 'BankOrderID': '20718188338871667360', 'OperationProjectId': '67359', 'TaksitNo': '31', 'Amount': '4340,
+            61', 'KiraPlanKodu': '56102.1.0', 'RequestDate': '2026-12-15T20: 37: 15.497', 'CrmResult': 'OperationProjectId: 67359 <br> taksitno: 31 <br> KiraPlanKodu: 56102.1.0 <br> tutar: 4340,
+            61 <br> komisyon: 150,
+            97 <br> total: 15158,
+            39 <br> banka: hb <br> <br><hr><br>{
+                "UserName": "VisualPos",
+                "Password": "1234",
+                "ProcessDate": "2026-12-15T20:38:19.3912644+03:00",
+                "MusteriTipi": 2,
+                "FirmaAdi": null,
+                "KurumTipi": null,
+                "Telefon": "5054665212",
+                "VergiDairesi": null,
+                "VergiNo": null,
+                "EMail": "levent.k@gmail.com",
+                "Fax": null,
+                "WebSitesi": null,
+                "Adres": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke": "TÜRKİYE",
+                "Sehir": "İSTANBUL",
+                "Posta": null,
+                "Ilce": "BAKIRKÖY",
+                "IletisimList": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "Ad": "LEVENT",
+                "IkinciAd": null,
+                "OrtaAd": "",
+                "SoyAd": "KILIÇ",
+                "Cinsiyet": "Bay",
+                "VergiDairesi_Birey": null,
+                "VergiNo_Birey": null,
+                "Uyruk": "1",
+                "PasaportNo": null,
+                "TCKimlikNo": "34687241678",
+                "DogumTarih": "1966-4-20",
+                "Adres_Birey": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke_Birey": "TÜRKİYE",
+                "Sehir_Birey": "İSTANBUL",
+                "Ilce_Birey": "BAKIRKÖY",
+                "Posta_Birey": null,
+                "IletisimList_Birey": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "BankCode": "B000471",
+                "ContractCode": "56102.1.0",
+                "PaidAmount": 4340.61,
+                "CurrencyCode": "TL",
+                "ExtTransactionId": "20718188338871667360",
+                "LeasePostingGroupId": true
+            }|KartAdSoyad:LEVENT KILIÇ|TaksitNo: 31<br><hr><br>api komisyon mesaj: 1 | 150,
+            97TL <br><br><hr><br>{
+                "UserName": "VisualPos",
+                "Password": "1234",
+                "ProcessDate": "2026-12-15T20:38:19.3912644+03:00",
+                "MusteriTipi": 2,
+                "FirmaAdi": null,
+                "KurumTipi": null,
+                "Telefon": "5054665212",
+                "VergiDairesi": null,
+                "VergiNo": null,
+                "EMail": "levent.k@gmail.com",
+                "Fax": null,
+                "WebSitesi": null,
+                "Adres": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke": "TÜRKİYE",
+                "Sehir": "İSTANBUL",
+                "Posta": null,
+                "Ilce": "BAKIRKÖY",
+                "IletisimList": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "Ad": "LEVENT",
+                "IkinciAd": null,
+                "OrtaAd": "",
+                "SoyAd": "KILIÇ",
+                "Cinsiyet": "Bay",
+                "VergiDairesi_Birey": null,
+                "VergiNo_Birey": null,
+                "Uyruk": "1",
+                "PasaportNo": null,
+                "TCKimlikNo": "34687241678",
+                "DogumTarih": "1966-4-20",
+                "Adres_Birey": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke_Birey": "TÜRKİYE",
+                "Sehir_Birey": "İSTANBUL",
+                "Ilce_Birey": "BAKIRKÖY",
+                "Posta_Birey": null,
+                "IletisimList_Birey": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "BankCode": "B000471",
+                "ContractCode": "56102.1.0",
+                "PaidAmount": 150.97,
+                "CurrencyCode": "TL",
+                "ExtTransactionId": "20718188338871667360",
+                "LeasePostingGroupId": false
+            }<br><hr><br> | mailResult:  ', 'LeaseFlexRequest': '{
+                "UserName": "VisualPos",
+                "Password": "1234",
+                "ProcessDate": "2026-12-15T20:38:19.3912644+03:00",
+                "MusteriTipi": 2,
+                "FirmaAdi": null,
+                "KurumTipi": null,
+                "Telefon": "5054665212",
+                "VergiDairesi": null,
+                "VergiNo": null,
+                "EMail": "levent.k@gmail.com",
+                "Fax": null,
+                "WebSitesi": null,
+                "Adres": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke": "TÜRKİYE",
+                "Sehir": "İSTANBUL",
+                "Posta": null,
+                "Ilce": "BAKIRKÖY",
+                "IletisimList": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "Ad": "LEVENT",
+                "IkinciAd": null,
+                "OrtaAd": "",
+                "SoyAd": "KILIÇ",
+                "Cinsiyet": "Bay",
+                "VergiDairesi_Birey": null,
+                "VergiNo_Birey": null,
+                "Uyruk": "1",
+                "PasaportNo": null,
+                "TCKimlikNo": "34687241678",
+                "DogumTarih": "1966-4-20",
+                "Adres_Birey": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke_Birey": "TÜRKİYE",
+                "Sehir_Birey": "İSTANBUL",
+                "Ilce_Birey": "BAKIRKÖY",
+                "Posta_Birey": null,
+                "IletisimList_Birey": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "BankCode": "B000471",
+                "ContractCode": "56102.1.0",
+                "PaidAmount": 4340.61,
+                "CurrencyCode": "TL",
+                "ExtTransactionId": "20718188338871667360",
+                "LeasePostingGroupId": true
+            }|KartAdSoyad:LEVENT KILIÇ|TaksitNo: 31 | {
+                "UserName": "VisualPos",
+                "Password": "1234",
+                "ProcessDate": "2026-12-15T20:38:19.3912644+03:00",
+                "MusteriTipi": 2,
+                "FirmaAdi": null,
+                "KurumTipi": null,
+                "Telefon": "5054665212",
+                "VergiDairesi": null,
+                "VergiNo": null,
+                "EMail": "levent.k@gmail.com",
+                "Fax": null,
+                "WebSitesi": null,
+                "Adres": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke": "TÜRKİYE",
+                "Sehir": "İSTANBUL",
+                "Posta": null,
+                "Ilce": "BAKIRKÖY",
+                "IletisimList": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "Ad": "LEVENT",
+                "IkinciAd": null,
+                "OrtaAd": "",
+                "SoyAd": "KILIÇ",
+                "Cinsiyet": "Bay",
+                "VergiDairesi_Birey": null,
+                "VergiNo_Birey": null,
+                "Uyruk": "1",
+                "PasaportNo": null,
+                "TCKimlikNo": "34687241678",
+                "DogumTarih": "1966-4-20",
+                "Adres_Birey": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+                "Ulke_Birey": "TÜRKİYE",
+                "Sehir_Birey": "İSTANBUL",
+                "Ilce_Birey": "BAKIRKÖY",
+                "Posta_Birey": null,
+                "IletisimList_Birey": [
+                    {
+                        "IletisimTuru": "5",
+                        "IletisimDegeri": "0 505 466 52 12"
+                    }
+                ],
+                "BankCode": "B000471",
+                "ContractCode": "56102.1.0",
+                "PaidAmount": 150.97,
+                "CurrencyCode": "TL",
+                "ExtTransactionId": "20718188338871667360",
+                "LeasePostingGroupId": false
+            }', 'LeaseFlexResult': ' | ', 'OdemeTarihi': '2026-12-30', 'AmountSalt': 4340.61, 'isWeb': True, 'isLeaseFlexSuccess': True
+        }
+    ], 'ID': 322801, 'CrmID': '4410408a-1c8c-ed11-9474-000c290775f3', 'BankOrderID': '20718188338871667360', 'TaksitNo': 0, 'OperationProjectId': 0, 'Amount': 14648.9, 'BankResponseCode': None, 'BankResponseText': None, 'BankResponseFull': '15158,
+    39', 'Approved': 1, 'RequestDate': '2026-12-15T20: 37: 15.497', 'ResponseDate': '2026-12-15T20: 37: 15.497', 'MPIResponse': '', 'ResolveUserRequest': None, 'ResolveUserResponse': None, 'FinanceRequest': None, 'FinanceResponse': None, 'CrmResult': ['OperationProjectId: 67360', 'taksitno: 31', 'KiraPlanKodu: 56101.1.0', 'tutar: 4226,
+        02', 'komisyon: 146,
+        98', 'total: 15158,
+        39', 'banka: hb',
+        {'UserName': 'VisualPos', 'Password': '1234', 'ProcessDate': '2026-12-15T20: 38: 19.3912644+03: 00', 'MusteriTipi': 2, 'FirmaAdi': None, 'KurumTipi': None, 'Telefon': '5054665212', 'VergiDairesi': None, 'VergiNo': None, 'EMail': 'levent.k@gmail.com', 'Fax': None, 'WebSitesi': None, 'Adres': 'ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi', 'Ulke': 'TÜRKİYE', 'Sehir': 'İSTANBUL', 'Posta': None, 'Ilce': 'BAKIRKÖY', 'IletisimList': [
+                {'IletisimTuru': '5', 'IletisimDegeri': '0 505 466 52 12'
+                }
+            ], 'Ad': 'LEVENT', 'IkinciAd': None, 'OrtaAd': '', 'SoyAd': 'KILIÇ', 'Cinsiyet': 'Bay', 'VergiDairesi_Birey': None, 'VergiNo_Birey': None, 'Uyruk': '1', 'PasaportNo': None, 'TCKimlikNo': '34687241678', 'DogumTarih': '1966-4-20', 'Adres_Birey': 'ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi', 'Ulke_Birey': 'TÜRKİYE', 'Sehir_Birey': 'İSTANBUL', 'Ilce_Birey': 'BAKIRKÖY', 'Posta_Birey': None, 'IletisimList_Birey': [
+                {'IletisimTuru': '5', 'IletisimDegeri': '0 505 466 52 12'
+                }
+            ], 'BankCode': 'B000471', 'ContractCode': '56101.1.0', 'PaidAmount': 4226.02, 'CurrencyCode': 'TL', 'ExtTransactionId': '20718188338871667360', 'LeasePostingGroupId': True
+        }, 'KartAdSoyad:LEVENT KILIÇ', 'TaksitNo: 31', 'api komisyon mesaj: 1', '146,
+        98TL',
+        {'UserName': 'VisualPos', 'Password': '1234', 'ProcessDate': '2026-12-15T20: 38: 19.3912644+03: 00', 'MusteriTipi': 2, 'FirmaAdi': None, 'KurumTipi': None, 'Telefon': '5054665212', 'VergiDairesi': None, 'VergiNo': None, 'EMail': 'levent.k@gmail.com', 'Fax': None, 'WebSitesi': None, 'Adres': 'ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi', 'Ulke': 'TÜRKİYE', 'Sehir': 'İSTANBUL', 'Posta': None, 'Ilce': 'BAKIRKÖY', 'IletisimList': [
+                {'IletisimTuru': '5', 'IletisimDegeri': '0 505 466 52 12'
+                }
+            ], 'Ad': 'LEVENT', 'IkinciAd': None, 'OrtaAd': '', 'SoyAd': 'KILIÇ', 'Cinsiyet': 'Bay', 'VergiDairesi_Birey': None, 'VergiNo_Birey': None, 'Uyruk': '1', 'PasaportNo': None, 'TCKimlikNo': '34687241678', 'DogumTarih': '1966-4-20', 'Adres_Birey': 'ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi', 'Ulke_Birey': 'TÜRKİYE', 'Sehir_Birey': 'İSTANBUL', 'Ilce_Birey': 'BAKIRKÖY', 'Posta_Birey': None, 'IletisimList_Birey': [
+                {'IletisimTuru': '5', 'IletisimDegeri': '0 505 466 52 12'
+                }
+            ], 'BankCode': 'B000471', 'ContractCode': '56101.1.0', 'PaidAmount': 146.98, 'CurrencyCode': 'TL', 'ExtTransactionId': '20718188338871667360', 'LeasePostingGroupId': False
+        }, 'mailResult:'
+    ], 'KiraPlanKodu': '', 'KaporaOdeme': None, 'KaporaLinkId': None, 'LeaseFlexRequest': '{
+        "UserName": "VisualPos",
+        "Password": "1234",
+        "ProcessDate": "2026-12-15T20:38:19.3912644+03:00",
+        "MusteriTipi": 2,
+        "FirmaAdi": null,
+        "KurumTipi": null,
+        "Telefon": "5054665212",
+        "VergiDairesi": null,
+        "VergiNo": null,
+        "EMail": "levent.k@gmail.com",
+        "Fax": null,
+        "WebSitesi": null,
+        "Adres": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+        "Ulke": "TÜRKİYE",
+        "Sehir": "İSTANBUL",
+        "Posta": null,
+        "Ilce": "BAKIRKÖY",
+        "IletisimList": [
+            {
+                "IletisimTuru": "5",
+                "IletisimDegeri": "0 505 466 52 12"
+            }
+        ],
+        "Ad": "LEVENT",
+        "IkinciAd": null,
+        "OrtaAd": "",
+        "SoyAd": "KILIÇ",
+        "Cinsiyet": "Bay",
+        "VergiDairesi_Birey": null,
+        "VergiNo_Birey": null,
+        "Uyruk": "1",
+        "PasaportNo": null,
+        "TCKimlikNo": "34687241678",
+        "DogumTarih": "1966-4-20",
+        "Adres_Birey": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+        "Ulke_Birey": "TÜRKİYE",
+        "Sehir_Birey": "İSTANBUL",
+        "Ilce_Birey": "BAKIRKÖY",
+        "Posta_Birey": null,
+        "IletisimList_Birey": [
+            {
+                "IletisimTuru": "5",
+                "IletisimDegeri": "0 505 466 52 12"
+            }
+        ],
+        "BankCode": "B000471",
+        "ContractCode": "56101.1.0",
+        "PaidAmount": 4226.02,
+        "CurrencyCode": "TL",
+        "ExtTransactionId": "20718188338871667360",
+        "LeasePostingGroupId": true
+    }|KartAdSoyad:LEVENT KILIÇ|TaksitNo: 31 | {
+        "UserName": "VisualPos",
+        "Password": "1234",
+        "ProcessDate": "2026-12-15T20:38:19.3912644+03:00",
+        "MusteriTipi": 2,
+        "FirmaAdi": null,
+        "KurumTipi": null,
+        "Telefon": "5054665212",
+        "VergiDairesi": null,
+        "VergiNo": null,
+        "EMail": "levent.k@gmail.com",
+        "Fax": null,
+        "WebSitesi": null,
+        "Adres": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+        "Ulke": "TÜRKİYE",
+        "Sehir": "İSTANBUL",
+        "Posta": null,
+        "Ilce": "BAKIRKÖY",
+        "IletisimList": [
+            {
+                "IletisimTuru": "5",
+                "IletisimDegeri": "0 505 466 52 12"
+            }
+        ],
+        "Ad": "LEVENT",
+        "IkinciAd": null,
+        "OrtaAd": "",
+        "SoyAd": "KILIÇ",
+        "Cinsiyet": "Bay",
+        "VergiDairesi_Birey": null,
+        "VergiNo_Birey": null,
+        "Uyruk": "1",
+        "PasaportNo": null,
+        "TCKimlikNo": "34687241678",
+        "DogumTarih": "1966-4-20",
+        "Adres_Birey": "ataköy 2-5-6 kısım mah. 19 mayıs cad. ataköy 5. kısım sitesi",
+        "Ulke_Birey": "TÜRKİYE",
+        "Sehir_Birey": "İSTANBUL",
+        "Ilce_Birey": "BAKIRKÖY",
+        "Posta_Birey": null,
+        "IletisimList_Birey": [
+            {
+                "IletisimTuru": "5",
+                "IletisimDegeri": "0 505 466 52 12"
+            }
+        ],
+        "BankCode": "B000471",
+        "ContractCode": "56101.1.0",
+        "PaidAmount": 146.98,
+        "CurrencyCode": "TL",
+        "ExtTransactionId": "20718188338871667360",
+        "LeasePostingGroupId": false
+    }', 'LeaseFlexResult': ' | ', 'KartAdSoyad': 'LEVENT KILIÇ', 'isWeb': None, 'isLeaseFlexSuccess': None
+}

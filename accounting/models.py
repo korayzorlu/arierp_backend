@@ -8,7 +8,7 @@ from .utils.common_utils import get_or_create_account,create_transaction
 
 from partners.models import Partner
 from common.models import Currency
-from companies.models import Company
+from companies.models import Company,get_sentinel_company
 from contracts.models import Contract
 from leasing.models import Lease
 
@@ -33,7 +33,7 @@ class AccountType(models.Model):
 
 class Account(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, unique=True)
-    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name="accounts")
+    company = models.ForeignKey(Company, on_delete=models.SET(get_sentinel_company), related_name="accounts")
 
     type = models.ForeignKey(AccountType, on_delete=models.CASCADE, related_name="account_type_accounts")
 
@@ -55,7 +55,7 @@ class Account(models.Model):
     
 class Transaction(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, unique=True)
-    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name="transactions")
+    company = models.ForeignKey(Company, on_delete=models.SET(get_sentinel_company), related_name="transactions")
 
     account = models.ForeignKey(Account, on_delete=models.CASCADE, related_name="account_transactions")
 
@@ -189,7 +189,7 @@ class Transaction(models.Model):
 
 class Invoice(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, unique=True)
-    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name="invoices")
+    company = models.ForeignKey(Company, on_delete=models.SET(get_sentinel_company), related_name="invoices")
 
     trn_id = models.CharField(_("Trn ID"), max_length=25, blank = True, null=True)
     invoice_no = models.CharField(_("Invoice No"), max_length=140, blank = True, null=True)
@@ -215,7 +215,7 @@ class Invoice(models.Model):
 
 class Payment(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, unique=True)
-    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name="payments")
+    company = models.ForeignKey(Company, on_delete=models.SET(get_sentinel_company), related_name="payments")
 
     payment_no = models.CharField(_("Payment No"), max_length=140, blank = True, null=True)
 
@@ -298,7 +298,7 @@ class Payment(models.Model):
 
 class TrialBalance(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, unique=True)
-    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name="trial_balances")
+    company = models.ForeignKey(Company, on_delete=models.SET(get_sentinel_company), related_name="trial_balances")
     
     account_id = models.CharField(_("Account ID"), max_length=50, null=True, blank=True)
     main_account_code = models.CharField(_("Main Account Code"), max_length=50, null=True, blank=True)
@@ -334,7 +334,7 @@ class TrialBalance(models.Model):
     
 class TrialBalanceTransaction(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, unique=True)
-    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name="trial_balance_transactions")
+    company = models.ForeignKey(Company, on_delete=models.SET(get_sentinel_company), related_name="trial_balance_transactions")
 
     transaction_id = models.CharField(_("Trade Transaction ID"), max_length=50, null=True, blank=True)
     trial_balance = models.ForeignKey(TrialBalance, on_delete=models.CASCADE, related_name="trial_balance_trial_balance_transactions", null=True, blank=True)

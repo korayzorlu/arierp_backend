@@ -47,6 +47,7 @@ class AgentEngine():
             "e_fatura_iade_kesme" : "muhasebe",
             "temerrut_fatura_kesme" : "kredi_risk_izleme",
             "satin_alma_belge_giris" : "muhasebe",
+            "web_tapu_tasinmaz_indirme" : "operasyon",
         }
 
         if self.user.username == "kubra.ozcan" and self.agent_name == "satin_alma_belge_giris":
@@ -58,6 +59,8 @@ class AgentEngine():
         return 200
 
     def validate_file(self):
+        # if self.agent_name == "web_tapu_tasinmaz_indirme":
+        #     return 200
         if not self.file:
             return {"message": "Dosya bulunamadı!", "status":"error"}
         
@@ -74,6 +77,10 @@ class AgentEngine():
         return 200
 
     def read_file(self):
+        # if self.agent_name == "web_tapu_tasinmaz_indirme":
+        #     df = pd.DataFrame([{"dummy": 1}])
+        #     self.df = df
+        #     return df.to_json(orient='records')
         try:
             excel_file = pd.ExcelFile(self.file)
             first_sheet_name = excel_file.sheet_names[0]
@@ -91,29 +98,33 @@ class AgentEngine():
         agentData.delay(df_json, self.user.id, self.agent_name, self.lf_username, self.lf_password)
 
     def agent_task(self, df_json):
-        df = pd.read_json(io.StringIO(df_json))
+        try:
+            df = pd.read_json(io.StringIO(df_json))
 
-        excel_buffer = io.BytesIO()
-        df.to_excel(excel_buffer, index=False, engine="openpyxl")
-        excel_buffer.seek(0)
+            excel_buffer = io.BytesIO()
+            df.to_excel(excel_buffer, index=False, engine="openpyxl")
+            excel_buffer.seek(0)
 
-        self.task = AgentTask.objects.create(
-            company = self.user.user_companies.filter(is_active=True).first().company,
-            user = self.user,
-            status = self.status,
-            agent_name = self.agent_name,
-            lf_username = self.lf_username,
-            lf_password = self.lf_password
-        )
-        self.task.file.save(
-            f"{self.task.uuid}.xlsx",
-            ContentFile(excel_buffer.read()),
-            save=True,
-        )
-        self.task.save()
+            self.task = AgentTask.objects.create(
+                company = self.user.user_companies.filter(is_active=True).first().company,
+                user = self.user,
+                status = self.status,
+                agent_name = self.agent_name,
+                lf_username = self.lf_username,
+                lf_password = self.lf_password
+            )
+            self.task.file.save(
+                f"{self.task.uuid}.xlsx",
+                ContentFile(excel_buffer.read()),
+                save=True,
+            )
+            self.task.save()
 
-        from agent.tasks import reject_pending_agent_task
-        reject_pending_agent_task.apply_async(args=[self.task.id], countdown=10)
+            from agent.tasks import reject_pending_agent_task
+            reject_pending_agent_task.apply_async(args=[self.task.id], countdown=10)
+        except Exception as e:
+            send_alert({"message": f"Agent görevi oluşturulamadı: {str(e)}", 'status':'error'}, room=f"private_{self.user.uuid}")
+            return
         
         # agent_function = get_agent_function(self.agent_name.lower())
 

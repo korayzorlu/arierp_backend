@@ -25,6 +25,19 @@ import base64
 class RunAgentView(LoginRequiredMixin,View):
     def post(self, request, *args, **kwargs):
         data = json.loads(request.POST.get('data', '{}'))
+
+        # if data.get("agentName") == "web_tapu_tasinmaz_indirme":
+        #     base_path = os.path.join(os.getcwd(), "media", "docs", "8ca8cc74-02d6-417e-bd4c-6568286187a3", "leasing", "active_leases", "documents")
+        #     if not os.path.exists(base_path):
+        #         os.makedirs(base_path)
+        #     #excel_dosyasi_adi = f"{base_path}/03-03-2026-kira-planlari.xlsx"
+        #     excel_dosyasi_adi = f"{base_path}/03-03-2026-kira-planlari.xlsx"
+        #     with open(excel_dosyasi_adi, "rb") as f:
+        #         excel_content = f.read()
+        #     file = excel_content
+        # else:        
+        #     file = request.FILES.get('file')
+
         file = request.FILES.get('file')
         
         agent_engine = AgentEngine(
@@ -47,7 +60,7 @@ class RunAgentView(LoginRequiredMixin,View):
         df_json = agent_engine.read_file()
         if isinstance(df_json, dict):
             return JsonResponse(df_json, status=400)
-            
+        print("buraya kadar geldi")
         agent_engine.start_agent(df_json)     
 
         return HttpResponse(status=200)
@@ -65,7 +78,7 @@ class GetAgentTaskView(View):
     def post(self, request, *args, **kwargs):
         data = json.loads(request.body)
         #return JsonResponse({"task": None}, status=400)
-        print(data)
+        print(f"data: {data}")
         agent_token = request.headers.get("X-Agent-Token")
         if agent_token != settings.AGENT_SECRET_TOKEN:
             return HttpResponse(status=403)

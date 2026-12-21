@@ -35,7 +35,7 @@ def get_partner_types(data):
     return types
 
 def export_partners(self):
-    objs = Partner.objects.select_related().filter()
+    objs = Partner.objects.select_related().filter(id__in=self.queryset)
 
     self.process.status = "in_progress"
     self.process.items_count = len(objs)

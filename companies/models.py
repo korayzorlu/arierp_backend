@@ -17,6 +17,9 @@ def get_default_currency():
     from common.models import Currency
     return 145
 
+def get_sentinel_company():
+    return Company.objects.get_or_create(name="deleted",formal_name="Deleted Company")[0]
+
 class Company(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, unique=True)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET(get_sentinel_user), blank = True, null = True, related_name="company")

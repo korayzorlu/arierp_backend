@@ -1,0 +1,88 @@
+{
+    'OdemeList': [],
+    'ID': 322724,
+    'CrmID': '21c832f2-8b69-f011-948a-000c290775f3',
+    'BankOrderID': '84800546852445694263',
+    'TaksitNo': 0,
+    'OperationProjectId': 0,
+    'Amount': 45062.32,
+    'BankResponseCode': None,
+    'BankResponseText': None,
+    'BankResponseFull': '46629,59',
+    'Approved': 2,
+    'RequestDate': '2026-12-14T17: 49: 30.21',
+    'ResponseDate': '2026-12-14T17: 49: 30.21',
+    'MPIResponse': '',
+    'ResolveUserRequest': None,
+    'ResolveUserResponse': None,
+    'FinanceRequest': None,
+    'FinanceResponse': None,
+    'CrmResult': 'OperationProjectId: 94263
+    <br>
+    taksitno: 17
+    <br>
+    KiraPlanKodu: 64418.1.0
+    <br>
+    tutar: 45062,32
+    <br>
+    komisyon: 1567,27
+    <br>
+    total: 46629,59
+    <br>
+    banka: hb
+    <br> <br><hr><br>
+    {
+        "UserName": "VisualPos",
+        "Password": "1234",
+        "ProcessDate": "2026-12-14T17:51:03.8866629+03:00",
+        "MusteriTipi": 2,
+        "FirmaAdi": null,
+        "KurumTipi": null,
+        "Telefon": "5336233646",
+        "VergiDairesi": null,
+        "VergiNo": null,
+        "EMail": "wsevim.kucuk@hotmail.com",
+        "Fax": null,
+        "WebSitesi": null,
+        "Adres": "Murat mahallesi şehzade başı sok no 60kat 3 daire 7bayrampaşa istanbu",
+        "Ulke": "TÜRKİYE",
+        "Sehir": "İSTANBUL",
+        "Posta": null,
+        "Ilce": "BAYRAMPAŞA",
+        "IletisimList": [
+            {
+                "IletisimTuru": "5",
+                "IletisimDegeri": "0 533 623 36 46"
+            }
+        ],
+        "Ad": "SEVİM",
+        "IkinciAd": ".",
+        "OrtaAd": "",
+        "SoyAd": "KÜÇÜK",
+        "Cinsiyet": "Bayan",
+        "VergiDairesi_Birey": null,
+        "VergiNo_Birey": null,
+        "Uyruk": "1",
+        "PasaportNo": null,
+        "TCKimlikNo": "32644585940",
+        "DogumTarih": "1985-5-11",
+        "Adres_Birey": "Murat mahallesi şehzade başı sok no 60kat 3 daire 7bayrampaşa istanbu",
+        "Ulke_Birey": "TÜRKİYE",
+        "Sehir_Birey": "İSTANBUL",
+        "Ilce_Birey": "BAYRAMPAŞA",
+        "Posta_Birey": null,
+        "IletisimList_Birey": [
+            {
+                "IletisimTuru": "5",
+                "IletisimDegeri": "0 533 623 36 46"
+            }
+        ],
+        "BankCode": "B000471",
+        "ContractCode": "64418.1.0",
+        "PaidAmount": 45062.32,
+        "CurrencyCode": "TL",
+        "ExtTransactionId": "84800546852445694263",
+        "LeasePostingGroupId": true
+    }
+    |KartAdSoyad:SEVİM KÜÇÜK|TaksitNo: 17<br><hr><br>banka mesaj: Ödeme İşlemi Başarısız mdStatus = 4 (mdErrorMsg=Valid authentication attempt , ErrMsg=Kredi karti numarasi gecerli formatta degil. , ) <br> | mailResult:  ', 'KiraPlanKodu': '', 'KaporaOdeme': None, 'KaporaLinkId': None, 'LeaseFlexRequest': None, 'LeaseFlexResult': None, 'KartAdSoyad': 'SEVİM KÜÇÜK', 'isWeb': None, 'isLeaseFlexSuccess': None
+}

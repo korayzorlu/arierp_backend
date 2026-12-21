@@ -1,6 +1,7 @@
 from django.core.validators import EMPTY_VALUES
 from django.db.models import QuerySet, Q
 from django.db.models.functions import Lower,Upper
+from django.http import JsonResponse, FileResponse, HttpResponse
 from rest_framework import generics
 from rest_framework.filters import OrderingFilter, SearchFilter
 from rest_framework_datatables.filters import DatatablesFilterBackend
@@ -22,6 +23,11 @@ from django.db.models import IntegerField, DateField, Max
 from django.db.models.functions import Cast
 
 from .filters import *
+from common.models import ExportProcess
+from common.utils.export_utils import BaseExporter
+from common.utils.websocket_utils import send_alert
+
+import json
 
 class QueryListAPIView(generics.ListAPIView):
     def get_queryset(self):
@@ -267,8 +273,40 @@ class PartnerList(ModelViewSet, QueryListAPIView):
                 q_objects |= Q(**{f"{field}__icontains": query})
             
             queryset = queryset.filter(q_objects)
+
+        # self.get_export(queryset)
         return queryset
-    
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(self.get_queryset())
+        if self.request.query_params.get('export'):
+            self.get_export(queryset)
+        return super().list(request, *args, **kwargs)
+
+    def get_params(self):
+        filter_params = [{param:self.request.query_params.get(param)} for param in self.request.query_params.keys() if param in list(self.filterset_class.base_filters.keys())]
+        
+        return filter_params
+
+    def get_export(self,queryset):
+        if ExportProcess.objects.filter(user=self.request.user,model_name="Partner",status__in=["pending","in_progress"]).exists():
+            return JsonResponse({'message':'Bu tablo için başka bir dışarı aktarma işlemi devam ediyor! Lütfen bekleyin.','status':'error'}, status=400)
+
+        exporter = BaseExporter(
+            user_id=self.request.user.id,
+            app="partners",
+            model_name="Partner",
+            file_name=f"{datetime.today().strftime('%d-%m-%Y')}-partner-listesi.xlsx",
+            export_url="/partners/partners_excel",
+            queryset=queryset
+        )
+
+        send_alert({"message":"Excel dosyası hazırlanıyor...",'status':'success'},room=f"private_{self.request.user.id}")
+            
+        exporter.start_export()
+
+        return HttpResponse(status=200)
+        
 class PartnerNoteList(ModelViewSet, QueryListAPIView):
     serializer_class = PartnerNoteListSerializer
     filterset_class = PartnerNoteFilter
