@@ -8,7 +8,9 @@ SELECT TransactionId,
     TransactionDate,
     UserCodeCreated
 FROM
-    LedgerTransaction
+    LedgerTransaction (NOLOCK)
+WHERE
+    TransactionDate >= DATEADD(YEAR, -1, CAST(GETDATE() AS date))
 -- WHERE
 --    AccountCode = '981.58.01.67814.01'
 -- ORDER BY
