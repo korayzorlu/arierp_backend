@@ -229,6 +229,9 @@ def add_vpos_transation(data):
         
     currency = Currency.objects.filter(code='TRY' if data.get('CurrencyCode') == 'TL' else data.get('CurrencyCode')).first()
 
+    if not data.get('DogumTarih'):
+        data['DogumTarih'] = "?"
+
     cleared_data = {k: v for k, v in data.items() if v != ""}
 
     obj = VPosTransaction.objects.create(
@@ -430,6 +433,9 @@ def send_vpos_transation_to_leaseflex(uuid):
         # Kimlik bilgisi payload'dan değil, settings'ten
         request["UserName"] = settings.ARI_VPOS_USERNAME
         request["Password"] = settings.ARI_VPOS_PASSWORD
+
+        # Doğum tarihi düzeltmesi
+        
 
         response = client.service.AddCollection(request=request)
 
