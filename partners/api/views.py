@@ -195,6 +195,7 @@ class PartnerFilter(FilterSet):
     is_turkkep = CharFilter(method='filter_is_turkkep')
     partner_notes = CharFilter(method = 'filter_partner_notes')
 
+
     class Meta:
         model = Partner
         fields = ['uuid','types','name','crm_code','customer_code','customer_type','is_commercial','tc_vkn_no']
@@ -212,7 +213,9 @@ class PartnerFilter(FilterSet):
         return queryset.filter(tc_vkn_no = value)
     
     def filter_types(self, queryset, types, value):
-        return queryset.filter(types__overlap = value)
+        if value == 'all':
+            return queryset
+        return queryset.filter(types__contains = [value])
     
     def filter_name(self, queryset, name, value):
         return queryset.annotate(lowercase=Lower('name'),uppercase=Upper('name')).filter(Q(lowercase__icontains = value) | Q(uppercase__icontains = value))
