@@ -1,6 +1,7 @@
-from django.db import models
+from django.db import models, transaction
 from django.contrib.postgres.fields import ArrayField
 from django.conf import settings
+from django.utils import timezone
 
 
 from django.utils.translation import gettext_lazy as _
@@ -10,6 +11,7 @@ from common.models import Status,Currency
 from companies.models import Company
 from finance.models import VPosTransaction
 from users.models import User
+from core.middleware import get_current_user
 
 # Create your models here.
 
@@ -58,14 +60,31 @@ class ThirdPerson(models.Model):
 
     is_email_sent = models.BooleanField(default=False)
     is_customer_sent = models.BooleanField(default=False)
-    customer_sender = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="customer_sender_third_persons", null=True, blank=True)
+    customer_sender = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, related_name="customer_sender_third_persons", null=True, blank=True)
 
+    last_updater = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, related_name="last_updater_third_persons", null=True, blank=True)
+    last_updater_update_date = models.DateTimeField(null=True, blank=True)
     
     created_date = models.DateTimeField(auto_now_add=True)
     updated_date = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return str(f"{self.name} - {self.tc_vkn_no}")
+
+    def save(self, *args, **kwargs):
+        user = get_current_user()
+        if user and user.is_authenticated:
+            self.last_updater = user
+            self.last_updater_update_date = timezone.now()
+
+            # save(update_fields=[...]) ile çağrılırsa bu alan da yazılsın
+            update_fields = kwargs.get("update_fields")
+            if update_fields:
+                kwargs["update_fields"] = {*update_fields, "last_updater", "last_updater_update_date"}
+
+        with transaction.atomic():
+            super().save(*args, **kwargs)
+
     
 class ThirdPersonDocument(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, unique=True)
